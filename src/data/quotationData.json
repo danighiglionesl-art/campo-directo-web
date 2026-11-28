@@ -610,7 +610,7 @@
       "principioActivo": "CALCIO COMPLEJADO/FUNCIONAL",
       "categoria": "FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-accalcio.svg"
+      "imagenUrl": "/images/products/agrosuma-accalcio.png"
     },
     {
       "id": "ins-69",
@@ -619,7 +619,7 @@
       "principioActivo": "ÁCIDO FOSFÓRICO 85%",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / ACIDIFICANTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS BAJO FERTIRRIEGO",
-      "imagenUrl": "/images/products/agrosuma-acido-fosforico-85.svg"
+      "imagenUrl": "/images/products/agrosuma-acido-fosforico-85.png"
     },
     {
       "id": "ins-70",
@@ -628,7 +628,7 @@
       "principioActivo": "POTASIO COMPLEJADO/FUNCIONAL",
       "categoria": "FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-ack.svg"
+      "imagenUrl": "/images/products/agrosuma-ack.png"
     },
     {
       "id": "ins-71",
@@ -637,7 +637,7 @@
       "principioActivo": "NPK 11-3-8 + MAGNESIO + MICROELEMENTOS",
       "categoria": "FERTILIZANTE FOLIAR",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS INTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-agrosuma-foliar-11-3-8-mg-me.svg"
+      "imagenUrl": "/images/products/agrosuma-agrosuma-foliar-11-3-8mgme.png"
     },
     {
       "id": "ins-72",
@@ -655,7 +655,7 @@
       "principioActivo": "ARGININA / AMINOÁCIDOS",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-arginine.svg"
+      "imagenUrl": "/images/products/agrosuma-arginine.png"
     },
     {
       "id": "ins-74",
@@ -664,7 +664,7 @@
       "principioActivo": "BORO",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS CON REQUERIMIENTO DE BORO",
-      "imagenUrl": "/images/products/agrosuma-boromax.svg"
+      "imagenUrl": "/images/products/agrosuma-boromax.png"
     },
     {
       "id": "ins-75",
@@ -673,7 +673,7 @@
       "principioActivo": "CLORURO DE POTASIO (KCL)",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-cloruro-de-potasio.svg"
+      "imagenUrl": "/images/products/agrosuma-cloruro-de-potasio.png"
     },
     {
       "id": "ins-76",
@@ -682,7 +682,7 @@
       "principioActivo": "NUTRIENTES PROMOTORES DEL CUAJE",
       "categoria": "PROMOTOR FISIOLÓGICO",
       "cultivosPrincipales": "FRUTALES, VID Y CULTIVOS HORTÍCOLAS DE FRUTO",
-      "imagenUrl": "/images/products/agrosuma-cm-cuaje.svg"
+      "imagenUrl": "/images/products/agrosuma-cm-cuaje.png"
     },
     {
       "id": "ins-77",
@@ -691,7 +691,7 @@
       "principioActivo": "NUTRIENTES PROMOTORES DE COLORACIÓN Y MADURACIÓN",
       "categoria": "PROMOTOR FISIOLÓGICO",
       "cultivosPrincipales": "FRUTALES Y VID",
-      "imagenUrl": "/images/products/agrosuma-colort.svg"
+      "imagenUrl": "/images/products/agrosuma-colort.png"
     },
     {
       "id": "ins-78",
@@ -709,7 +709,7 @@
       "principioActivo": "COMPUESTOS ACONDICIONADORES/SOLUBILIZANTES",
       "categoria": "MEJORADOR DE SUELO / AGUA",
       "cultivosPrincipales": "CULTIVOS BAJO FERTIRRIEGO",
-      "imagenUrl": "/images/products/agrosuma-disolq.svg"
+      "imagenUrl": "/images/products/agrosuma-disolq.png"
     },
     {
       "id": "ins-80",
@@ -718,7 +718,7 @@
       "principioActivo": "NUTRIENTES Y COMPUESTOS FISIOLÓGICOS",
       "categoria": "PROMOTOR FISIOLÓGICO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-ele1.svg"
+      "imagenUrl": "/images/products/agrosuma-ele-1.png"
     },
     {
       "id": "ins-81",
@@ -727,7 +727,7 @@
       "principioActivo": "INSTRUMENTAL PARA EXTRACCIÓN DE SOLUCIÓN DE SUELO",
       "categoria": "INSTRUMENTAL",
       "cultivosPrincipales": "TODOS LOS CULTIVOS BAJO MONITOREO DE SUELO/FERTIRRIEGO",
-      "imagenUrl": "/images/products/agrosuma-extractor-de-solucion.svg"
+      "imagenUrl": "/images/products/agrosuma-extractor-de-solucion.png"
     },
     {
       "id": "ins-82",
@@ -736,7 +736,7 @@
       "principioActivo": "FOSFATO MONOAMÓNICO (MAP)",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-fosfato-monoamonico.svg"
+      "imagenUrl": "/images/products/agrosuma-fosfato-monoamonico.png"
     },
     {
       "id": "ins-83",
@@ -745,7 +745,7 @@
       "principioActivo": "FOSFATO MONOPOTÁSICO (MKP)",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-fosfato-monopotasico.svg"
+      "imagenUrl": "/images/products/agrosuma-fosfato-monopotasico.png"
     },
     {
       "id": "ins-84",
@@ -754,7 +754,7 @@
       "principioActivo": "FOSFITO DE POTASIO",
       "categoria": "FERTILIZANTE FOLIAR / INDUCTOR FISIOLÓGICO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-fosphy-k.svg"
+      "imagenUrl": "/images/products/agrosuma-fosphy-k.png"
     },
     {
       "id": "ins-85",
@@ -763,7 +763,7 @@
       "principioActivo": "FOSFITOS / FÓSFORO DE ALTA DISPONIBILIDAD",
       "categoria": "FERTILIZANTE FOLIAR / INDUCTOR FISIOLÓGICO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-fosphy-q.svg"
+      "imagenUrl": "/images/products/agrosuma-fosphy-q.png"
     },
     {
       "id": "ins-86",
@@ -772,7 +772,7 @@
       "principioActivo": "TENSIÓMETRO PARA HUMEDAD DEL SUELO",
       "categoria": "INSTRUMENTAL",
       "cultivosPrincipales": "TODOS LOS CULTIVOS BAJO RIEGO",
-      "imagenUrl": "/images/products/agrosuma-irrometer.svg"
+      "imagenUrl": "/images/products/agrosuma-irrometer.png"
     },
     {
       "id": "ins-87",
@@ -781,7 +781,7 @@
       "principioActivo": "EXTRACTO DE ALGA ECKLONIA MAXIMA; ALTA RELACIÓN AUXINAS/CITOQUININAS",
       "categoria": "PROMOTOR FISIOLÓGICO / BIOESTIMULANTE",
       "cultivosPrincipales": "SOJA, TRIGO, ARROZ, PAPA, CÍTRICOS, POMÁCEAS Y OTROS CULTIVOS",
-      "imagenUrl": "/images/products/agrosuma-kelpak.svg"
+      "imagenUrl": "/images/products/agrosuma-kelpak.png"
     },
     {
       "id": "ins-88",
@@ -799,7 +799,7 @@
       "principioActivo": "MICRONUTRIENTES QUELATADOS COMBINADOS",
       "categoria": "FERTILIZANTE FOLIAR",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-microquel-combi.svg"
+      "imagenUrl": "/images/products/agrosuma-microquel-combi.png"
     },
     {
       "id": "ins-90",
@@ -808,7 +808,7 @@
       "principioActivo": "HIERRO QUELATADO",
       "categoria": "FERTILIZANTE / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS CON CLOROSIS FÉRRICA",
-      "imagenUrl": "/images/products/agrosuma-microquel-hierro.svg"
+      "imagenUrl": "/images/products/agrosuma-microquel-hierro.png"
     },
     {
       "id": "ins-91",
@@ -826,7 +826,7 @@
       "principioActivo": "NITRÓGENO NÍTRICO Y AMONIACAL",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-nitrato-de-amonio-na21.svg"
+      "imagenUrl": "/images/products/agrosuma-nitrato-de-amonio-na21.png"
     },
     {
       "id": "ins-93",
@@ -835,7 +835,7 @@
       "principioActivo": "NITRATO DE CALCIO; N + CA",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-nitrato-de-calcio.svg"
+      "imagenUrl": "/images/products/agrosuma-nitrato-de-calcio.png"
     },
     {
       "id": "ins-94",
@@ -844,7 +844,7 @@
       "principioActivo": "NITRATO DE POTASIO; N + K",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-nitrato-de-potasio.svg"
+      "imagenUrl": "/images/products/agrosuma-nitrato-de-potasio.png"
     },
     {
       "id": "ins-95",
@@ -853,7 +853,7 @@
       "principioActivo": "NITRÓGENO DE ALTA CONCENTRACIÓN",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-nitrificante-65.svg"
+      "imagenUrl": "/images/products/agrosuma-nitrificante-65.png"
     },
     {
       "id": "ins-96",
@@ -862,7 +862,7 @@
       "principioActivo": "NPK 13-40-13",
       "categoria": "FERTILIZANTE SOLUBLE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS; ETAPAS DE IMPLANTACIÓN/FLORACIÓN",
-      "imagenUrl": "/images/products/agrosuma-npk-13-40-13-violeta.svg"
+      "imagenUrl": "/images/products/agrosuma-npk-13-40-13-violeta.jpg"
     },
     {
       "id": "ins-97",
@@ -871,7 +871,7 @@
       "principioActivo": "NPK 15-5-30",
       "categoria": "FERTILIZANTE SOLUBLE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS; LLENADO Y MADURACIÓN",
-      "imagenUrl": "/images/products/agrosuma-npk-15-05-30-naranja.svg"
+      "imagenUrl": "/images/products/agrosuma-npk-15-05-30-naranja.png"
     },
     {
       "id": "ins-98",
@@ -880,7 +880,7 @@
       "principioActivo": "NPK 15-10-15",
       "categoria": "FERTILIZANTE SOLUBLE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-npk-15-10-15-verde.svg"
+      "imagenUrl": "/images/products/agrosuma-npk-15-10-15-verde.png"
     },
     {
       "id": "ins-99",
@@ -889,7 +889,7 @@
       "principioActivo": "NPK 18-18-18 + MICROELEMENTOS",
       "categoria": "FERTILIZANTE SOLUBLE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-npk-18-18-18-me.svg"
+      "imagenUrl": "/images/products/agrosuma-npk-18-18-18me.png"
     },
     {
       "id": "ins-100",
@@ -898,7 +898,7 @@
       "principioActivo": "NPK + NUTRIENTES COMPLEMENTARIOS",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-npk-complex.svg"
+      "imagenUrl": "/images/products/agrosuma-npk-complex.png"
     },
     {
       "id": "ins-101",
@@ -907,7 +907,7 @@
       "principioActivo": "BORO QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-boro.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-boro.png"
     },
     {
       "id": "ins-102",
@@ -916,7 +916,7 @@
       "principioActivo": "CALCIO + BORO QUELATADOS CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-nu3-calcio-boro.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-calcioboro.png"
     },
     {
       "id": "ins-103",
@@ -925,7 +925,7 @@
       "principioActivo": "COBRE QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-cobre.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-cobre.png"
     },
     {
       "id": "ins-104",
@@ -934,7 +934,7 @@
       "principioActivo": "MINERALES QUELATADOS + AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-foliar.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-foliar.png"
     },
     {
       "id": "ins-105",
@@ -943,7 +943,7 @@
       "principioActivo": "HIERRO QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-nu3-hierro.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-hierro-2.png"
     },
     {
       "id": "ins-106",
@@ -952,7 +952,7 @@
       "principioActivo": "SUSTANCIAS HÚMICAS + NUTRIENTES",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-humus-25.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-humus-25.png"
     },
     {
       "id": "ins-107",
@@ -961,7 +961,7 @@
       "principioActivo": "MAGNESIO QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-magnesio.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-magnesio.png"
     },
     {
       "id": "ins-108",
@@ -970,7 +970,7 @@
       "principioActivo": "MANGANESO QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-manganeso.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-manganeso.png"
     },
     {
       "id": "ins-109",
@@ -979,7 +979,7 @@
       "principioActivo": "MEZCLA DE MINERALES QUELATADOS CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-multimineral.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-multimineral.png"
     },
     {
       "id": "ins-110",
@@ -988,7 +988,7 @@
       "principioActivo": "NÍQUEL QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS E INTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-niquel.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-niquel.png"
     },
     {
       "id": "ins-111",
@@ -997,7 +997,7 @@
       "principioActivo": "NÍQUEL + ZINC QUELATADOS CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS E INTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-niquel-zinc.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-niquel.png"
     },
     {
       "id": "ins-112",
@@ -1006,7 +1006,7 @@
       "principioActivo": "NITRÓGENO + AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-nitrogeno.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-nitrogeno.png"
     },
     {
       "id": "ins-113",
@@ -1015,7 +1015,7 @@
       "principioActivo": "POTASIO + AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-nu3-potasio.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-potasio.png"
     },
     {
       "id": "ins-114",
@@ -1024,7 +1024,7 @@
       "principioActivo": "NUTRIENTES + AMINOÁCIDOS BIOACTIVOS PARA DESARROLLO RADICULAR",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-radicular.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-radicular.png"
     },
     {
       "id": "ins-115",
@@ -1033,7 +1033,7 @@
       "principioActivo": "SILICIO + AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-silicio.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-silicio.png"
     },
     {
       "id": "ins-116",
@@ -1042,7 +1042,7 @@
       "principioActivo": "ZINC QUELATADO CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-zinc.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-zinc-manganeso.png"
     },
     {
       "id": "ins-117",
@@ -1051,7 +1051,7 @@
       "principioActivo": "ZINC + MANGANESO QUELATADOS CON AMINOÁCIDOS BIOACTIVOS",
       "categoria": "BIOESTIMULANTE / FERTILIZANTE FUNCIONAL",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nu3-zinc-manganeso.svg"
+      "imagenUrl": "/images/products/agrosuma-nu3-zinc-manganeso.png"
     },
     {
       "id": "ins-118",
@@ -1060,7 +1060,7 @@
       "principioActivo": "SUSTANCIAS HÚMICAS",
       "categoria": "MEJORADOR DE SUELO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nutrihumus-25.svg"
+      "imagenUrl": "/images/products/agrosuma-nutrihumus-25.webp"
     },
     {
       "id": "ins-119",
@@ -1069,7 +1069,7 @@
       "principioActivo": "NUTRIENTES ANTIESTRÉS",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-nutristop.svg"
+      "imagenUrl": "/images/products/agrosuma-nutristop.png"
     },
     {
       "id": "ins-120",
@@ -1078,7 +1078,7 @@
       "principioActivo": "NPK + MACRO Y MICROELEMENTOS, FORMULACIÓN PARA ETAPAS REPRODUCTIVAS",
       "categoria": "FERTILIZANTE FOLIAR",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS INTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-oro-rojo.svg"
+      "imagenUrl": "/images/products/agrosuma-oro-rojo.png"
     },
     {
       "id": "ins-121",
@@ -1087,7 +1087,7 @@
       "principioActivo": "NPK 32-2-10 + MG + MICROELEMENTOS",
       "categoria": "FERTILIZANTE FOLIAR",
       "cultivosPrincipales": "ALFALFA, CAÑA DE AZÚCAR, ORNAMENTALES, HORTALIZAS, FRUTALES, VID Y PAPA",
-      "imagenUrl": "/images/products/agrosuma-oro-verde.svg"
+      "imagenUrl": "/images/products/agrosuma-oro-verde.png"
     },
     {
       "id": "ins-122",
@@ -1096,7 +1096,7 @@
       "principioActivo": "SUSTANCIAS HÚMICAS",
       "categoria": "MEJORADOR DE SUELO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-promihumus.svg"
+      "imagenUrl": "/images/products/agrosuma-promihumus.png"
     },
     {
       "id": "ins-123",
@@ -1105,7 +1105,7 @@
       "principioActivo": "SUSTANCIAS HÚMICAS GRANULADAS",
       "categoria": "MEJORADOR DE SUELO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-promihumus-granulado.svg"
+      "imagenUrl": "/images/products/agrosuma-promihumus.png"
     },
     {
       "id": "ins-124",
@@ -1114,7 +1114,7 @@
       "principioActivo": "SULFATO DE POTASIO SOLUBLE",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-solupotasse.svg"
+      "imagenUrl": "/images/products/agrosuma-solupotasse-2.png"
     },
     {
       "id": "ins-125",
@@ -1123,7 +1123,7 @@
       "principioActivo": "SULFATO DE AMONIO; N + S",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-sulfato-de-amonio.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfato-de-amonio.png"
     },
     {
       "id": "ins-126",
@@ -1132,7 +1132,7 @@
       "principioActivo": "SULFATO DE COBRE; CU + S",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-sulfato-de-cobre.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfato-de-cobre.png"
     },
     {
       "id": "ins-127",
@@ -1141,7 +1141,7 @@
       "principioActivo": "SULFATO DE HIERRO; FE + S",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-sulfato-de-hierro.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfato-de-hierro.png"
     },
     {
       "id": "ins-128",
@@ -1159,7 +1159,7 @@
       "principioActivo": "SULFATO DE MANGANESO; MN + S",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID Y HORTALIZAS",
-      "imagenUrl": "/images/products/agrosuma-sulfato-de-manganeso.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfato-de-manganeso.png"
     },
     {
       "id": "ins-130",
@@ -1177,7 +1177,7 @@
       "principioActivo": "SULFATO DE ZINC; ZN + S",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / MICRONUTRIENTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/agrosuma-sulfato-de-zinc.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfato-de-zinc.png"
     },
     {
       "id": "ins-132",
@@ -1186,7 +1186,7 @@
       "principioActivo": "AZUFRE",
       "categoria": "FERTILIZANTE PARA FERTIRRIEGO / FUENTE DE AZUFRE",
       "cultivosPrincipales": "FRUTALES, VID, HORTALIZAS Y CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/agrosuma-sulfo-s.svg"
+      "imagenUrl": "/images/products/agrosuma-sulfo-s.png"
     },
     {
       "id": "ins-133",
@@ -1204,7 +1204,7 @@
       "principioActivo": "SENSOR DE HUMEDAD DEL SUELO",
       "categoria": "INSTRUMENTAL",
       "cultivosPrincipales": "TODOS LOS CULTIVOS BAJO RIEGO",
-      "imagenUrl": "/images/products/agrosuma-watermark.svg"
+      "imagenUrl": "/images/products/agrosuma-watermark.png"
     },
     {
       "id": "ins-135",
@@ -2887,7 +2887,7 @@
       "principioActivo": "FUNGICIDA SISTÉMICO",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/gleba-bectra.svg"
+      "imagenUrl": "/images/products/gleba-bectra-2.jpg"
     },
     {
       "id": "ins-322",
@@ -2896,7 +2896,7 @@
       "principioActivo": "CARBENDAZIM",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "TRIGO, SOJA",
-      "imagenUrl": "/images/products/gleba-carbendaglex.svg"
+      "imagenUrl": "/images/products/gleba-carbendaglex.png"
     },
     {
       "id": "ins-323",
@@ -2905,7 +2905,7 @@
       "principioActivo": "METOLACLORO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ, GIRASOL, MANÍ, POROTO",
-      "imagenUrl": "/images/products/gleba-bagual.svg"
+      "imagenUrl": "/images/products/gleba-bagual-plus.png"
     },
     {
       "id": "ins-324",
@@ -2914,7 +2914,7 @@
       "principioActivo": "HERBICIDA RESIDUAL",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-bagual-plus.svg"
+      "imagenUrl": "/images/products/gleba-bagual-plus.png"
     },
     {
       "id": "ins-325",
@@ -2923,7 +2923,7 @@
       "principioActivo": "HERBICIDA SELECTIVO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-braiton.svg"
+      "imagenUrl": "/images/products/gleba-braiton.png"
     },
     {
       "id": "ins-326",
@@ -2932,7 +2932,7 @@
       "principioActivo": "HERBICIDA POSTEMERGENTE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-brouz.svg"
+      "imagenUrl": "/images/products/gleba-brouz.jpg"
     },
     {
       "id": "ins-327",
@@ -2941,7 +2941,7 @@
       "principioActivo": "HERBICIDA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-driver.svg"
+      "imagenUrl": "/images/products/gleba-driver.png"
     },
     {
       "id": "ins-328",
@@ -2950,7 +2950,7 @@
       "principioActivo": "HERBICIDA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-urano.svg"
+      "imagenUrl": "/images/products/gleba-urano.jpg"
     },
     {
       "id": "ins-329",
@@ -2959,7 +2959,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-comba-xtra.svg"
+      "imagenUrl": "/images/products/gleba-comba-xtra.png"
     },
     {
       "id": "ins-330",
@@ -2968,7 +2968,7 @@
       "principioActivo": "ABAMECTINA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "HORTALIZAS, FRUTALES",
-      "imagenUrl": "/images/products/gleba-fast-1-8.svg"
+      "imagenUrl": "/images/products/gleba-fast-1-8.png"
     },
     {
       "id": "ins-331",
@@ -2977,7 +2977,7 @@
       "principioActivo": "ABAMECTINA CONCENTRADA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS INTENSIVOS",
-      "imagenUrl": "/images/products/gleba-fast-ultra.svg"
+      "imagenUrl": "/images/products/gleba-fast-ultra.png"
     },
     {
       "id": "ins-332",
@@ -2986,7 +2986,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-fenasun.svg"
+      "imagenUrl": "/images/products/gleba-fenasun.png"
     },
     {
       "id": "ins-333",
@@ -2995,7 +2995,7 @@
       "principioActivo": "ACARICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/gleba-fullmite.svg"
+      "imagenUrl": "/images/products/gleba-fullmite.png"
     },
     {
       "id": "ins-334",
@@ -3004,7 +3004,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-natiur.svg"
+      "imagenUrl": "/images/products/gleba-natiur.png"
     },
     {
       "id": "ins-335",
@@ -3013,7 +3013,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-patton-flow.svg"
+      "imagenUrl": "/images/products/gleba-patton-flow.png"
     },
     {
       "id": "ins-336",
@@ -3022,7 +3022,7 @@
       "principioActivo": "INSECTICIDA SISTÉMICO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-punto-35.svg"
+      "imagenUrl": "/images/products/gleba-punto-35-2.png"
     },
     {
       "id": "ins-337",
@@ -3031,7 +3031,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-punto-70-wp.svg"
+      "imagenUrl": "/images/products/gleba-punto-70-wp.png"
     },
     {
       "id": "ins-338",
@@ -3040,7 +3040,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-vento.svg"
+      "imagenUrl": "/images/products/gleba-vento.png"
     },
     {
       "id": "ins-339",
@@ -3049,7 +3049,7 @@
       "principioActivo": "METOXIFENOCIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE LEPIDÓPTEROS",
-      "imagenUrl": "/images/products/gleba-vest.svg"
+      "imagenUrl": "/images/products/gleba-vest.png"
     },
     {
       "id": "ins-340",
@@ -3058,7 +3058,7 @@
       "principioActivo": "INSECTICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/gleba-zamuray-10.svg"
+      "imagenUrl": "/images/products/gleba-zamuray-10.png"
     },
     {
       "id": "ins-341",
@@ -3067,7 +3067,7 @@
       "principioActivo": "PROTEÍNA ATRAYENTE PARA INSECTOS",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE MOSCAS",
-      "imagenUrl": "/images/products/gleba-aquiles.svg"
+      "imagenUrl": "/images/products/gleba-aquiles.png"
     },
     {
       "id": "ins-342",
@@ -3076,7 +3076,7 @@
       "principioActivo": "INSECTICIDA PIRETROIDE",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE INSECTOS VOLADORES",
-      "imagenUrl": "/images/products/gleba-vector.svg"
+      "imagenUrl": "/images/products/gleba-vector-2-0.png"
     },
     {
       "id": "ins-343",
@@ -3085,7 +3085,7 @@
       "principioActivo": "INSECTICIDA ORGANOFOSFORADO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE INSECTOS EN AMBIENTES URBANOS",
-      "imagenUrl": "/images/products/gleba-kurafos.svg"
+      "imagenUrl": "/images/products/gleba-kurafos-plus.png"
     },
     {
       "id": "ins-344",
@@ -3094,7 +3094,7 @@
       "principioActivo": "INSECTICIDA PARA PULGAS Y GARRAPATAS",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE ECTOPARÁSITOS",
-      "imagenUrl": "/images/products/gleba-pulex.svg"
+      "imagenUrl": "/images/products/gleba-pulex.png"
     },
     {
       "id": "ins-345",
@@ -3103,7 +3103,7 @@
       "principioActivo": "INSECTICIDA AEROSOL / ESPUMA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "CONTROL DE INSECTOS EN INTERIORES",
-      "imagenUrl": "/images/products/gleba-lock.svg"
+      "imagenUrl": "/images/products/gleba-lock.png"
     },
     {
       "id": "ins-346",
@@ -3112,7 +3112,7 @@
       "principioActivo": "RODENTICIDA ANTICOAGULANTE",
       "categoria": "MONITOREO DE PLAGAS",
       "cultivosPrincipales": "CONTROL DE ROEDORES EN INSTALACIONES",
-      "imagenUrl": "/images/products/gleba-glexrat.svg"
+      "imagenUrl": "/images/products/gleba-glexrat.png"
     },
     {
       "id": "ins-347",
@@ -3121,7 +3121,7 @@
       "principioActivo": "RODENTICIDA ANTICOAGULANTE",
       "categoria": "MONITOREO DE PLAGAS",
       "cultivosPrincipales": "CONTROL DE RATAS Y RATONES",
-      "imagenUrl": "/images/products/gleba-rastop.svg"
+      "imagenUrl": "/images/products/gleba-rastop.png"
     },
     {
       "id": "ins-348",
@@ -3130,7 +3130,7 @@
       "principioActivo": "RODENTICIDA",
       "categoria": "MONITOREO DE PLAGAS",
       "cultivosPrincipales": "CONTROL DE ROEDORES",
-      "imagenUrl": "/images/products/gleba-relampago.svg"
+      "imagenUrl": "/images/products/gleba-relampago.png"
     },
     {
       "id": "ins-349",
@@ -3139,7 +3139,7 @@
       "principioActivo": "FUNGICIDA CURASEMILLA",
       "categoria": "TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/gleba-cerealero-tc.svg"
+      "imagenUrl": "/images/products/gleba-cerealero-tc.jpg"
     },
     {
       "id": "ins-350",
@@ -4588,7 +4588,7 @@
       "principioActivo": "PROTEÍNAS ELICITORAS DE PYTHIUM APHANIDERMATUM",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "SOJA (PRINCIPALMENTE TRATAMIENTO DE SEMILLAS)",
-      "imagenUrl": "/images/products/speedagro-speedgrow-fytora.svg"
+      "imagenUrl": "/images/products/speedagro-speedgrow-fytora.png"
     },
     {
       "id": "ins-511",
@@ -4660,7 +4660,7 @@
       "principioActivo": "TENSIOACTIVOS, HUMECTANTES Y ACONDICIONADORES DE AGUA",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "SOJA, MAÍZ, TRIGO, SORGO, GIRASOL, CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/speedagro-speedwet-xion-activegel.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-xion-activegel.png"
     },
     {
       "id": "ins-519",
@@ -4669,7 +4669,7 @@
       "principioActivo": "ALQUIL ARIL POLIGLICOL ÉTER",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "SOJA, MAÍZ, TRIGO, CEBADA, CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/speedagro-speedwet-maxion-ng.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-maxion-ng.png"
     },
     {
       "id": "ins-520",
@@ -4678,7 +4678,7 @@
       "principioActivo": "POLÍMEROS ANTIDERIVA Y TENSIOACTIVOS",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "SOJA, MAÍZ, TRIGO, APLICACIONES TERRESTRES Y AÉREAS",
-      "imagenUrl": "/images/products/speedagro-speedwet-antideriva-ng.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-antideriva-ng.png"
     },
     {
       "id": "ins-521",
@@ -4687,7 +4687,7 @@
       "principioActivo": "ALCOHOLES GRASOS + ALCOHOL GRASO ETOXILADO",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "SOJA, MAÍZ, TRIGO, GIRASOL, FRUTALES, HORTÍCOLAS",
-      "imagenUrl": "/images/products/speedagro-speedwet-xion-silicongel.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-xion-silicongel.png"
     },
     {
       "id": "ins-522",
@@ -4696,7 +4696,7 @@
       "principioActivo": "TENSIOACTIVOS SILICONADOS",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "SOJA, MAÍZ, TRIGO, CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/speedagro-speedwet-siliconado-ng.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-siliconado-ng.png"
     },
     {
       "id": "ins-523",
@@ -4714,7 +4714,7 @@
       "principioActivo": "AGENTES DETERGENTES Y DESGASIFICANTES",
       "categoria": "LIMPIEZA DE PULVERIZADORES",
       "cultivosPrincipales": "LIMPIEZA DE EQUIPOS DE APLICACIÓN",
-      "imagenUrl": "/images/products/speedagro-speedwet-clean.svg"
+      "imagenUrl": "/images/products/speedagro-speedwet-clean.png"
     },
     {
       "id": "ins-525",
