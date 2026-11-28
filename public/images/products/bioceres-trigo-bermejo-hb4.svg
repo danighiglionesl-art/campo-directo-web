@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="100%" height="100%">
+  <defs>
+    <filter id="shadow-bioceres-trigo-bermejo-hb4" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+
+    <linearGradient id="sack-grad-bioceres-trigo-bermejo-hb4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="15%" stop-color="#ffffff"/>
+      <stop offset="85%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+
+    <linearGradient id="header-grad-bioceres-trigo-bermejo-hb4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sombra base -->
+  <ellipse cx="200" cy="468" rx="135" ry="15" fill="#000000" opacity="0.18" filter="blur(6px)"/>
+  <ellipse cx="200" cy="466" rx="105" ry="9" fill="#000000" opacity="0.25" filter="blur(3px)"/>
+
+  <!-- Silueta Bolsa de Semillas 40 kg -->
+  <g filter="url(#shadow-bioceres-trigo-bermejo-hb4)">
+    <path d="
+      M 100 80
+      C 95 78, 90 85, 88 95
+      L 75 425
+      C 73 445, 90 455, 115 455
+      L 285 455
+      C 310 455, 327 445, 325 425
+      L 312 95
+      C 310 85, 305 78, 300 80
+      Z
+    " fill="url(#sack-grad-bioceres-trigo-bermejo-hb4)" stroke="#cbd5e1" stroke-width="2"/>
+
+    <!-- Costura Superior -->
+    <path d="M 88 90 L 312 90" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6,4"/>
+    <path d="M 88 95 L 312 95" stroke="#cbd5e1" stroke-width="2"/>
+
+    <!-- Cabecera Superior con Color del Cultivo -->
+    <path d="
+      M 88 95
+      L 312 95
+      L 310 180
+      L 90 180
+      Z
+    " fill="url(#header-grad-bioceres-trigo-bermejo-hb4)"/>
+
+    <!-- Logo / Marca -->
+    <text x="200" y="130" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="19" 
+          font-weight="900" 
+          fill="#ffffff" 
+          letter-spacing="2.5">
+      BIOCERES
+    </text>
+
+    <!-- Cultivo Pill -->
+    <rect x="120" y="142" width="160" height="22" rx="11" fill="#ffffff"/>
+    <text x="200" y="157" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="11" 
+          font-weight="900" 
+          fill="#0369a1" 
+          letter-spacing="2">
+      SEMILLA DE TRIGO
+    </text>
+
+    <!-- Cuerpo Central: Variedad / Híbrido -->
+    <rect x="95" y="210" width="210" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Sello Fiscalizada -->
+    <text x="200" y="235" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="9" 
+          font-weight="800" 
+          fill="#94a3b8" 
+          letter-spacing="2">
+      SEMILLA FISCALIZADA
+    </text>
+
+    <!-- Nombre de la Variedad -->
+    <text x="200" y="275" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="21" 
+          font-weight="900" 
+          fill="#0f172a" 
+          letter-spacing="0.5">
+      BERMEJO HB4
+    </text>
+
+    <!-- Badge Tecnología -->
+    <rect x="110" y="295" width="180" height="24" rx="12" fill="#e0f2fe"/>
+    <text x="200" y="311" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="9" 
+          font-weight="800" 
+          fill="#075985" 
+          letter-spacing="1">
+      HB4
+    </text>
+
+    <!-- Calidad Certificada -->
+    <text x="200" y="344" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="8.5" 
+          font-weight="700" 
+          fill="#64748b" 
+          letter-spacing="1">
+      PODER GERMINATIVO Y PUREZA CONTROLADA
+    </text>
+
+    <!-- Costura Inferior y Peso -->
+    <path d="M 75 440 L 325 440" stroke="#94a3b8" stroke-width="4" stroke-dasharray="6,4"/>
+    <text x="200" y="425" 
+          text-anchor="middle" 
+          font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" 
+          font-size="10" 
+          font-weight="900" 
+          fill="#475569" 
+          letter-spacing="2">
+      CONTENIDO NETO: 40 KG
+    </text>
+  </g>
+</svg>
