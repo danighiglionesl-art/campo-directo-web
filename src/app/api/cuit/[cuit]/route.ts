@@ -71,6 +71,91 @@ function isValidTaxpayerName(name: string | null | undefined): boolean {
   return /^[A-ZÁÉÍÓÚÑa-záéíóúñ0-9\s.,&'()-]+$/.test(clean);
 }
 
+// Consulta oficial al padrón público de AFIP / Constancias (CuitOnline)
+async function fetchCuitOnline(cleanCuit: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    const url = `https://www.cuitonline.com/detalle/${cleanCuit}/`;
+    const options = {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      },
+      timeout: 4500,
+    };
+
+    const extractFromHtml = (html: string): string | null => {
+      // 1. Tag itemprop="name"
+      const itempropMatch = html.match(/<span[^>]*itemprop="name"[^>]*>([\s\S]*?)<\/span>/i);
+      if (itempropMatch) {
+        const cleaned = itempropMatch[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+        if (isValidTaxpayerName(cleaned)) return cleaned;
+      }
+      // 2. Tag H1
+      const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+      if (h1Match) {
+        const cleaned = h1Match[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+        if (isValidTaxpayerName(cleaned)) return cleaned;
+      }
+      // 3. Title
+      const titleMatch = html.match(/<title>\s*([^(<]+)/i);
+      if (titleMatch) {
+        const cleaned = titleMatch[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+        if (isValidTaxpayerName(cleaned)) return cleaned;
+      }
+      return null;
+    };
+
+    const req = https.get(url, options, (res) => {
+      let slugFallback: string | null = null;
+      if (res.headers.location) {
+        const loc = res.headers.location;
+        const slugMatch = loc.match(/\/detalle\/\d+\/([^.]+)\.html/i);
+        if (slugMatch && slugMatch[1] && !slugMatch[1].includes("404")) {
+          const candidate = slugMatch[1].replace(/-/g, " ").replace(/\s+/g, " ").trim().toUpperCase();
+          if (isValidTaxpayerName(candidate)) {
+            slugFallback = candidate;
+          }
+        }
+
+        const nextUrl = loc.startsWith("http")
+          ? loc
+          : `https://www.cuitonline.com${loc.startsWith("/") ? "" : "/"}${loc}`;
+
+        const req2 = https.get(nextUrl, options, (res2) => {
+          let body = "";
+          res2.on("data", (c) => (body += c));
+          res2.on("end", () => {
+            const extracted = extractFromHtml(body);
+            if (extracted) return resolve(extracted);
+            if (slugFallback) return resolve(slugFallback);
+            resolve(null);
+          });
+        });
+        req2.on("error", () => resolve(slugFallback || null));
+        req2.on("timeout", () => {
+          req2.destroy();
+          resolve(slugFallback || null);
+        });
+        return;
+      }
+
+      let body = "";
+      res.on("data", (c) => (body += c));
+      res.on("end", () => {
+        const extracted = extractFromHtml(body);
+        resolve(extracted);
+      });
+    });
+
+    req.on("error", () => resolve(null));
+    req.on("timeout", () => {
+      req.destroy();
+      resolve(null);
+    });
+  });
+}
+
 // Consulta oficial a la Central de Deudores del Banco Central de la República Argentina (BCRA)
 async function fetchBcraDenominacion(cleanCuit: string): Promise<string | null> {
   const agent = new https.Agent({ rejectUnauthorized: false });
@@ -208,19 +293,29 @@ export async function GET(
       );
     }
 
-    // 3. Consulta a la API Oficial del Banco Central de la República Argentina (BCRA)
-    const bcraName = await fetchBcraDenominacion(cleanCuit);
+    // 3. Consulta en paralelo a padrón público de AFIP y Central de Deudores del BCRA
+    const [cuitOnlineName, bcraName] = await Promise.all([
+      fetchCuitOnline(cleanCuit),
+      fetchBcraDenominacion(cleanCuit),
+    ]);
 
-    if (bcraName && isValidTaxpayerName(bcraName)) {
+    const resolvedName =
+      cuitOnlineName && isValidTaxpayerName(cuitOnlineName)
+        ? cuitOnlineName
+        : bcraName && isValidTaxpayerName(bcraName)
+        ? bcraName
+        : null;
+
+    if (resolvedName) {
       return NextResponse.json(
         {
           valid: true,
           cuit: cleanCuit,
-          razonSocial: bcraName.trim().toUpperCase(),
+          razonSocial: resolvedName.trim().toUpperCase(),
           tipoPersona,
           dni,
           isPersonaFisica,
-          source: "BCRA_OFICIAL",
+          source: cuitOnlineName && resolvedName === cuitOnlineName ? "PADRON_AFIP" : "BCRA_OFICIAL",
         },
         {
           status: 200,

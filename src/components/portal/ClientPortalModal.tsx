@@ -109,6 +109,7 @@ const ClientPortalModalContent: React.FC = () => {
   });
   const [isCustomLocalidad, setIsCustomLocalidad] = useState(false);
   const [isRazonSocialAuto, setIsRazonSocialAuto] = useState(false);
+  const [isRazonSocialValidated, setIsRazonSocialValidated] = useState(false);
   const [isAfipLoading, setIsAfipLoading] = useState(false);
   const [afipSuccessMessage, setAfipSuccessMessage] = useState<string | null>(null);
   const [afipErrorMessage, setAfipErrorMessage] = useState<string | null>(null);
@@ -260,9 +261,10 @@ const ClientPortalModalContent: React.FC = () => {
           email,
           nombres: nombres || prev.nombres,
           apellidos: apellidos || prev.apellidos,
-          razonSocial: googleUser.name?.toUpperCase() || `${apellidos} ${nombres}`.trim(),
+          razonSocial: "",
           usuario: email,
         }));
+        setIsRazonSocialValidated(false);
         setIsGoogleUser(true);
         setIsClientRegistrationStep(true);
       } else {
@@ -285,28 +287,12 @@ const ClientPortalModalContent: React.FC = () => {
 
   const handleApellidosChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.toUpperCase();
-    setFormReg((prev) => {
-      const next = { ...prev, apellidos: val };
-      if (isRazonSocialAuto || !prev.razonSocial.trim()) {
-        const auto = `${val} ${prev.nombres}`.trim();
-        next.razonSocial = auto;
-        if (auto) setIsRazonSocialAuto(true);
-      }
-      return next;
-    });
+    setFormReg((prev) => ({ ...prev, apellidos: val }));
   };
 
   const handleNombresChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value.toUpperCase();
-    setFormReg((prev) => {
-      const next = { ...prev, nombres: val };
-      if (isRazonSocialAuto || !prev.razonSocial.trim()) {
-        const auto = `${prev.apellidos} ${val}`.trim();
-        next.razonSocial = auto;
-        if (auto) setIsRazonSocialAuto(true);
-      }
-      return next;
-    });
+    setFormReg((prev) => ({ ...prev, nombres: val }));
   };
 
   const handleFechaNacimientoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -344,8 +330,14 @@ const ClientPortalModalContent: React.FC = () => {
     setAfipSuccessMessage(null);
     setAfipErrorMessage(null);
 
+    if (rawVal.length < 11) {
+      setIsRazonSocialValidated(false);
+      return;
+    }
+
     if (rawVal.length === 11) {
       if (!validateCuitModulo11(rawVal)) {
+        setIsRazonSocialValidated(false);
         setAfipErrorMessage("CUIT INVÁLIDO: El número ingresado no coincide con el dígito verificador oficial de AFIP.");
         return;
       }
@@ -354,6 +346,7 @@ const ClientPortalModalContent: React.FC = () => {
       try {
         const result = await lookupCuitAfip(rawVal);
         if (!result.valid) {
+          setIsRazonSocialValidated(false);
           setAfipErrorMessage(result.error || "CUIT INVÁLIDO: No superó la validación oficial.");
         } else {
           if (result.dni) {
@@ -387,25 +380,22 @@ const ClientPortalModalContent: React.FC = () => {
               }
               return updated;
             });
-            setIsRazonSocialAuto(true);
-            setAfipSuccessMessage(`✓ CUIT OFICIAL VALIDADO (${result.tipoPersona || "CONTRIBUYENTE"}): ${officialName}`);
+            setIsRazonSocialValidated(true);
+            setAfipSuccessMessage(
+              `✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "PERSONA FÍSICA / PRODUCTOR"}): ${officialName}`
+            );
           } else {
-            const nombreCompleto = `${formReg.apellidos.trim()} ${formReg.nombres.trim()}`.trim();
-            if (nombreCompleto) {
-              setFormReg((prev) => ({ ...prev, razonSocial: nombreCompleto.toUpperCase() }));
-              setIsRazonSocialAuto(true);
-              setAfipSuccessMessage(`✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "CONTRIBUYENTE"}): ${nombreCompleto.toUpperCase()}`);
-            } else {
-              setFormReg((prev) => ({ ...prev, razonSocial: "" }));
-              setIsRazonSocialAuto(true);
-              setAfipSuccessMessage(
-                `✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "CONTRIBUYENTE"}). Se completará automáticamente con tu Apellido y Nombre.`
-              );
-            }
+            // CUIT matemáticamente válido pero sin nombre devuelto por AFIP/BCRA:
+            // NO decir "Validado" ni sobreescribir con el nombre de Google.
+            setIsRazonSocialValidated(false);
+            setAfipErrorMessage(
+              `CUIT VÁLIDO (MÓDULO 11). NO SE HALLÓ EN PADRÓN PÚBLICO: POR FAVOR INGRESÁ EL NOMBRE O RAZÓN SOCIAL A FACTURAR.`
+            );
           }
         }
       } catch (err) {
         console.error("Error al consultar CUIT:", err);
+        setIsRazonSocialValidated(false);
       } finally {
         setIsAfipLoading(false);
       }
@@ -680,10 +670,10 @@ const ClientPortalModalContent: React.FC = () => {
             {/* =================================================================== */}
             {isClientRegistrationStep ? (
               <div className="max-w-3xl w-full mx-auto my-auto py-2">
-                <div className="bg-slate-50 p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-xs">
+                <div className="bg-[#f0f9f1] p-4 sm:p-6 rounded-2xl border border-emerald-200/90 shadow-sm">
                   {/* Banner de Estado Google o Botón Google */}
                   {isGoogleUser ? (
-                    <div className="flex items-center justify-between p-3.5 bg-blue-50/70 border border-blue-200 rounded-xl mb-3">
+                    <div className="flex items-center justify-between p-3.5 bg-emerald-100/70 border border-emerald-300/80 rounded-xl mb-3 shadow-2xs">
                       <div className="flex items-center gap-2.5">
                         <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                           <path
@@ -730,7 +720,7 @@ const ClientPortalModalContent: React.FC = () => {
                         type="button"
                         onClick={handleGoogleLogin}
                         disabled={isGoogleLoading}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-50 transition-colors shadow-2xs uppercase cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-slate-700 text-xs font-bold hover:bg-emerald-50 transition-colors shadow-2xs uppercase cursor-pointer disabled:opacity-50"
                       >
                         <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                           <path
@@ -761,10 +751,10 @@ const ClientPortalModalContent: React.FC = () => {
 
                   <form onSubmit={handleRegisterSubmit} className="space-y-3">
                     {/* 1. Apellido/s y 2. Nombres */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             APELLIDO/S *
                           </label>
                           <input
@@ -773,11 +763,11 @@ const ClientPortalModalContent: React.FC = () => {
                             placeholder="APELLIDOS"
                             value={formReg.apellidos}
                             onChange={handleApellidosChange}
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             NOMBRES/S *
                           </label>
                           <input
@@ -786,17 +776,17 @@ const ClientPortalModalContent: React.FC = () => {
                             placeholder="NOMBRES"
                             value={formReg.nombres}
                             onChange={handleNombresChange}
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* 3. Fecha Nacimiento & 4. DNI */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             FECHA NACIMIENTO (DD/MM/AAAA) *
                           </label>
                           <input
@@ -806,11 +796,11 @@ const ClientPortalModalContent: React.FC = () => {
                             maxLength={10}
                             value={formReg.fechaNacimiento}
                             onChange={handleFechaNacimientoChange}
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             DNI *
                           </label>
                           <input
@@ -824,17 +814,17 @@ const ClientPortalModalContent: React.FC = () => {
                                 dni: e.target.value.replace(/\D/g, "").slice(0, 9),
                               }))
                             }
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* 5. WhatsApp & 6. Correo Electrónico */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             WHATSAPP (CÓDIGO PAÍS Y NÚMERO) *
                           </label>
                           <div className="flex gap-2 min-w-0">
@@ -846,7 +836,7 @@ const ClientPortalModalContent: React.FC = () => {
                                   whatsappCountryCode: e.target.value,
                                 }))
                               }
-                              className="w-24 sm:w-28 py-2 px-2 rounded-lg border border-slate-300 text-xs font-bold bg-slate-50 focus:outline-none focus:border-campo-green shrink-0 cursor-pointer"
+                              className="w-24 sm:w-28 py-2 px-2 rounded-lg border border-emerald-200/90 text-xs font-bold bg-white text-slate-800 focus:outline-none focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 shrink-0 cursor-pointer shadow-xs"
                             >
                               {COUNTRY_PHONE_CODES.map((c) => (
                                 <option key={c.code} value={c.code}>
@@ -865,13 +855,13 @@ const ClientPortalModalContent: React.FC = () => {
                                   whatsappNumber: e.target.value.replace(/[^0-9 ]/g, ""),
                                 }))
                               }
-                              className="flex-1 min-w-0 py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                              className="flex-1 min-w-0 py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             CORREO ELECTRÓNICO *
                           </label>
                           <input
@@ -885,17 +875,17 @@ const ClientPortalModalContent: React.FC = () => {
                                 email: e.target.value.toUpperCase(),
                               }))
                             }
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* 7. Provincia, 8. Localidad y 9. Código Postal */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div className="sm:col-span-5">
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             PROVINCIA (DESPLEGABLE) *
                           </label>
                           <select
@@ -906,10 +896,11 @@ const ClientPortalModalContent: React.FC = () => {
                               setFormReg((prev) => ({
                                 ...prev,
                                 provincia: newProv,
+                                locality: "",
                                 localidad: "",
                               }));
                             }}
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:border-campo-green cursor-pointer"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold bg-white text-slate-900 focus:outline-none focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 shadow-xs cursor-pointer"
                           >
                             {ARGENTINE_PROVINCES.map((prov) => (
                               <option key={prov} value={prov}>
@@ -920,7 +911,7 @@ const ClientPortalModalContent: React.FC = () => {
                         </div>
 
                         <div className="sm:col-span-4">
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             LOCALIDAD (DESPLEGABLE) *
                           </label>
                           <select
@@ -936,7 +927,7 @@ const ClientPortalModalContent: React.FC = () => {
                                 setFormReg((prev) => ({ ...prev, localidad: val }));
                               }
                             }}
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:border-campo-green cursor-pointer"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold bg-white text-slate-900 focus:outline-none focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 shadow-xs cursor-pointer"
                           >
                             <option value="">-- SELECCIONÁ TU LOCALIDAD ({currentRegLocalities.length}) --</option>
                             {currentRegLocalities.map((loc) => (
@@ -949,7 +940,7 @@ const ClientPortalModalContent: React.FC = () => {
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                          <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                             CÓDIGO POSTAL (4 NÚMEROS) *
                           </label>
                           <input
@@ -964,13 +955,13 @@ const ClientPortalModalContent: React.FC = () => {
                                 codigoPostal: e.target.value.replace(/\D/g, "").slice(0, 4),
                               }))
                             }
-                            className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:border-campo-green"
+                            className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold bg-white text-slate-900 focus:outline-none focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 shadow-xs"
                           />
                         </div>
 
                         {isCustomLocalidad && (
                           <div className="sm:col-span-12">
-                            <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
+                            <label className="block text-[10px] font-bold uppercase text-emerald-900 mb-1">
                               ESCRIBÍ TU LOCALIDAD, PARAJE O COLONIA *
                             </label>
                             <input
@@ -984,7 +975,7 @@ const ClientPortalModalContent: React.FC = () => {
                                   localidad: e.target.value.toUpperCase(),
                                 }))
                               }
-                              className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:border-campo-green"
+                              className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold bg-white text-slate-900 focus:outline-none focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 shadow-xs"
                             />
                           </div>
                         )}
@@ -992,11 +983,11 @@ const ClientPortalModalContent: React.FC = () => {
                     </div>
 
                     {/* 10. CUIT y 11. Nombre o Razón Social con AFIP */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <div className="flex items-center justify-between mb-1">
-                            <label className="text-[11px] font-black uppercase text-slate-700">
+                            <label className="text-[11px] font-black uppercase text-emerald-950">
                               CUIT EMPRESA O PERSONA FÍSICA *
                             </label>
                             {isAfipLoading && (
@@ -1013,12 +1004,12 @@ const ClientPortalModalContent: React.FC = () => {
                             maxLength={13}
                             value={formReg.cuit}
                             onChange={handleCuitChange}
-                            className={`w-full uppercase py-2 px-3 rounded-lg border text-xs font-semibold focus:outline-none transition-colors ${
+                            className={`w-full uppercase py-2 px-3 rounded-lg border text-xs font-semibold focus:outline-none transition-colors shadow-xs ${
                               afipErrorMessage
                                 ? "border-red-400 bg-red-50/20 text-red-900 focus:border-red-500"
-                                : afipSuccessMessage
-                                ? "border-campo-green bg-campo-green-50/20 text-slate-900 focus:border-campo-green"
-                                : "border-slate-300 focus:border-campo-green bg-white"
+                                : isRazonSocialValidated
+                                ? "border-campo-green bg-emerald-50/20 text-slate-900 focus:border-campo-green"
+                                : "border-emerald-200/90 focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 bg-white text-slate-900"
                             }`}
                           />
                           <div className="mt-1.5 flex items-center justify-between">
@@ -1036,29 +1027,47 @@ const ClientPortalModalContent: React.FC = () => {
 
                         <div>
                           <div className="flex items-center justify-between mb-1">
-                            <label className="text-[11px] font-black uppercase text-slate-700">
+                            <label className="text-[11px] font-black uppercase text-emerald-950">
                               NOMBRE O RAZÓN SOCIAL A FACTURAR *
                             </label>
                           </div>
                           <div className="relative">
                             <input
                               type="text"
-                              readOnly
-                              tabIndex={-1}
-                              placeholder="BÚSQUEDA AUTOMÁTICA EN AFIP SEGÚN CUIT"
+                              required
+                              placeholder={
+                                isAfipLoading
+                                  ? "VALIDANDO EN AFIP / BCRA..."
+                                  : "BÚSQUEDA AUTOMÁTICA EN AFIP O INGRESO MANUAL"
+                              }
                               value={formReg.razonSocial}
-                              className={`w-full uppercase py-2 px-3 rounded-lg border text-xs font-bold transition-all cursor-default select-none ${
-                                formReg.razonSocial
-                                  ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-black"
-                                  : "bg-slate-50 border-slate-300 text-slate-400 font-semibold"
-                              } focus:outline-none`}
+                              onChange={(e) =>
+                                setFormReg((prev) => ({
+                                  ...prev,
+                                  razonSocial: e.target.value.toUpperCase(),
+                                }))
+                              }
+                              readOnly={isRazonSocialValidated}
+                              className={`w-full uppercase py-2 px-3 rounded-lg border text-xs font-bold transition-all shadow-xs ${
+                                isRazonSocialValidated
+                                  ? "bg-emerald-50/70 border-emerald-300 text-emerald-950 font-black cursor-default select-none pr-28"
+                                  : "bg-white border-emerald-200/90 text-slate-900 font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none"
+                              }`}
                             />
-                            {formReg.razonSocial && (
-                              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                            {isRazonSocialValidated && (
+                              <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
                                 <span className="inline-flex items-center gap-1 text-[9px] font-extrabold text-emerald-700 bg-emerald-100/90 px-1.5 py-0.5 rounded">
                                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                                   VALIDADO
                                 </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setIsRazonSocialValidated(false)}
+                                  className="text-[9px] font-bold text-slate-400 hover:text-emerald-700 underline uppercase cursor-pointer"
+                                  title="Editar manualmente si es necesario"
+                                >
+                                  Editar
+                                </button>
                               </div>
                             )}
                           </div>
@@ -1073,16 +1082,16 @@ const ClientPortalModalContent: React.FC = () => {
                       )}
 
                       {afipErrorMessage && (
-                        <p className="mt-2 text-[10px] font-bold text-red-600 flex items-center gap-1.5 break-words">
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <p className="mt-2 text-[10px] font-bold text-amber-800 bg-amber-50/90 p-2 rounded-lg border border-amber-200 flex items-center gap-1.5 break-words">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-amber-600" />
                           <span className="flex-1 break-words">{afipErrorMessage}</span>
                         </p>
                       )}
                     </div>
 
                     {/* 12. Horario de Contacto Preferido */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-                      <label className="block text-[11px] font-black uppercase text-slate-700 mb-2">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
+                      <label className="block text-[11px] font-black uppercase text-emerald-950 mb-2">
                         HORARIO DE CONTACTO PREFERIDO (LISTA DE HORARIOS CON TILDES)
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1093,10 +1102,10 @@ const ClientPortalModalContent: React.FC = () => {
                               type="button"
                               key={horario}
                               onClick={() => toggleHorario(horario)}
-                              className={`flex items-center gap-2.5 p-2 rounded-lg border text-left text-xs transition-colors uppercase cursor-pointer ${
+                              className={`flex items-center gap-2.5 p-2 rounded-lg border text-left text-xs transition-colors uppercase cursor-pointer shadow-xs ${
                                 isChecked
-                                  ? "border-campo-green bg-campo-green-50 text-campo-green-950 font-bold"
-                                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                  ? "border-campo-green bg-white text-campo-green-950 font-bold ring-1 ring-campo-green"
+                                  : "border-emerald-200/80 bg-white/80 text-slate-700 hover:bg-white"
                               }`}
                             >
                               <span
@@ -1116,8 +1125,8 @@ const ClientPortalModalContent: React.FC = () => {
                     </div>
 
                     {/* 13. Observaciones */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-                      <label className="block text-[11px] font-black uppercase text-slate-700 mb-1">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs">
+                      <label className="block text-[11px] font-black uppercase text-emerald-950 mb-1">
                         OBSERVACIONES (OPCIONAL)
                       </label>
                       <textarea
@@ -1130,18 +1139,18 @@ const ClientPortalModalContent: React.FC = () => {
                             observaciones: e.target.value.toUpperCase(),
                           }))
                         }
-                        className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                        className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                       />
                     </div>
 
                     {/* 14. Usuario y Contraseña */}
-                    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-3">
-                      <span className="block text-[11px] font-black uppercase text-slate-700">
+                    <div className="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200/90 shadow-2xs space-y-3">
+                      <span className="block text-[11px] font-black uppercase text-emerald-950">
                         USUARIO Y CONTRASEÑA DE ACCESO
                       </span>
                       {isGoogleUser ? (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                          <div className="p-3 rounded-xl bg-white border border-emerald-200/80 shadow-xs flex items-center gap-3">
                             <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                               <path
                                 fill="#4285F4"
@@ -1167,7 +1176,7 @@ const ClientPortalModalContent: React.FC = () => {
                             </div>
                           </div>
 
-                          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+                          <div className="p-3 rounded-xl bg-white border border-emerald-200/80 shadow-xs flex items-center gap-3">
                             <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] font-black uppercase text-slate-500">CONTRASEÑA</p>
@@ -1193,7 +1202,7 @@ const ClientPortalModalContent: React.FC = () => {
                                   usuario: e.target.value.toUpperCase(),
                                 }))
                               }
-                              className="w-full uppercase py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                              className="w-full uppercase py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                             />
                           </div>
                           <div>
@@ -1211,7 +1220,7 @@ const ClientPortalModalContent: React.FC = () => {
                                   password: e.target.value,
                                 }))
                               }
-                              className="w-full py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                              className="w-full py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                             />
                           </div>
                           <div>
@@ -1229,7 +1238,7 @@ const ClientPortalModalContent: React.FC = () => {
                                   confirmPassword: e.target.value,
                                 }))
                               }
-                              className="w-full py-2 px-3 rounded-lg border border-slate-300 text-xs font-semibold focus:border-campo-green focus:outline-none bg-white"
+                              className="w-full py-2 px-3 rounded-lg border border-emerald-200/90 text-xs font-semibold focus:border-campo-green focus:ring-2 focus:ring-campo-green/20 focus:outline-none bg-white text-slate-900 shadow-xs"
                             />
                           </div>
                         </div>

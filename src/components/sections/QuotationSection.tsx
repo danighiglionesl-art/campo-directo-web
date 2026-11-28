@@ -703,21 +703,12 @@ export const QuotationSection: React.FC = () => {
               return updated;
             });
             setIsRazonSocialAuto(true);
-            setAfipSuccessMessage(`✓ CUIT OFICIAL VALIDADO (${result.tipoPersona || "CONTRIBUYENTE"}): ${officialName}`);
+            setAfipSuccessMessage(`✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "PERSONA FÍSICA / PRODUCTOR"}): ${officialName}`);
           } else {
-            // Si no figura en directorios públicos, la denominación oficial de una persona física es su Apellido y Nombre
-            const nombreCompleto = `${formNuevo.apellidos.trim()} ${formNuevo.nombres.trim()}`.trim();
-            if (nombreCompleto) {
-              setFormNuevo((prev) => ({ ...prev, razonSocial: nombreCompleto.toUpperCase() }));
-              setIsRazonSocialAuto(true);
-              setAfipSuccessMessage(`✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "CONTRIBUYENTE"}): ${nombreCompleto.toUpperCase()}`);
-            } else {
-              setFormNuevo((prev) => ({ ...prev, razonSocial: "" }));
-              setIsRazonSocialAuto(true);
-              setAfipSuccessMessage(
-                `✓ CUIT VÁLIDO ANTE AFIP (${result.tipoPersona || "CONTRIBUYENTE"}). Se completará automáticamente con tu Apellido y Nombre.`
-              );
-            }
+            setIsRazonSocialAuto(false);
+            setAfipErrorMessage(
+              "CUIT VÁLIDO (MÓDULO 11). NO SE HALLÓ EN PADRÓN PÚBLICO: POR FAVOR INGRESÁ EL NOMBRE O RAZÓN SOCIAL A FACTURAR."
+            );
           }
         }
       } catch (err) {
