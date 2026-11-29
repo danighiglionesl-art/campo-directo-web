@@ -5218,7 +5218,7 @@
       "principioActivo": "GENTAMICINA",
       "categoria": "BACTERICIDA",
       "cultivosPrincipales": "TOMATE",
-      "imagenUrl": "/images/products/summit-agro-agry-gent-plus.svg"
+      "imagenUrl": "/images/products/summit-agro-agry-gent-plus.png"
     },
     {
       "id": "ins-581",
@@ -5227,7 +5227,7 @@
       "principioActivo": "EXTRACTOS VEGETALES",
       "categoria": "BIOLÓGICO",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-taisei.svg"
+      "imagenUrl": "/images/products/summit-agro-taisei.png"
     },
     {
       "id": "ins-582",
@@ -5236,7 +5236,7 @@
       "principioActivo": "BACILLUS THURINGIENSIS",
       "categoria": "BIOLÓGICO",
       "cultivosPrincipales": "HORTALIZAS",
-      "imagenUrl": "/images/products/summit-agro-dipel-df.svg"
+      "imagenUrl": "/images/products/summit-agro-dipel-df.png"
     },
     {
       "id": "ins-583",
@@ -5245,7 +5245,7 @@
       "principioActivo": "BACILLUS SUBTILIS",
       "categoria": "BIOLÓGICO",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-moka.svg"
+      "imagenUrl": "/images/products/summit-agro-moka.png"
     },
     {
       "id": "ins-584",
@@ -5254,7 +5254,7 @@
       "principioActivo": "SURFACTANTES",
       "categoria": "COADYUVANTE",
       "cultivosPrincipales": "APLICACIONES AGRÍCOLAS",
-      "imagenUrl": "/images/products/summit-agro-keigo.svg"
+      "imagenUrl": "/images/products/summit-agro-keigo.png"
     },
     {
       "id": "ins-585",
@@ -5272,7 +5272,7 @@
       "principioActivo": "GA4+7 + BA",
       "categoria": "FITORREGULADOR",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-promalina.svg"
+      "imagenUrl": "/images/products/summit-agro-promalina.png"
     },
     {
       "id": "ins-587",
@@ -5281,7 +5281,7 @@
       "principioActivo": "AVG",
       "categoria": "FITORREGULADOR",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-retain.svg"
+      "imagenUrl": "/images/products/summit-agro-retain.png"
     },
     {
       "id": "ins-588",
@@ -5290,7 +5290,7 @@
       "principioActivo": "6-BA",
       "categoria": "FITORREGULADOR",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-maxcel.svg"
+      "imagenUrl": "/images/products/summit-agro-maxcel.png"
     },
     {
       "id": "ins-589",
@@ -5317,7 +5317,7 @@
       "principioActivo": "METOMINOSTROBIN + TEBUCONAZOLE",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "SOJA, TRIGO, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-race-rm.svg"
+      "imagenUrl": "/images/products/summit-agro-race-rm.png"
     },
     {
       "id": "ins-592",
@@ -5326,7 +5326,7 @@
       "principioActivo": "TIOFANATO METIL",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "SOJA, TRIGO",
-      "imagenUrl": "/images/products/summit-agro-topsin-top.svg"
+      "imagenUrl": "/images/products/summit-agro-topsin-top.png"
     },
     {
       "id": "ins-593",
@@ -5335,7 +5335,7 @@
       "principioActivo": "PROCIMIDONA",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-sumilex-top.svg"
+      "imagenUrl": "/images/products/summit-agro-sumilex-top.png"
     },
     {
       "id": "ins-594",
@@ -5344,7 +5344,7 @@
       "principioActivo": "AMISULBROM",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "PAPA",
-      "imagenUrl": "/images/products/summit-agro-leimay.svg"
+      "imagenUrl": "/images/products/summit-agro-leimay.png"
     },
     {
       "id": "ins-595",
@@ -5353,7 +5353,7 @@
       "principioActivo": "FLUMIOXAZIN",
       "categoria": "FUNGICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-gemmit.svg"
+      "imagenUrl": "/images/products/summit-agro-gemmit.png"
     },
     {
       "id": "ins-596",
@@ -5362,7 +5362,7 @@
       "principioActivo": "FLUMIOXAZIN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-brucia.svg"
+      "imagenUrl": "/images/products/summit-agro-brucia.png"
     },
     {
       "id": "ins-597",
@@ -5371,7 +5371,7 @@
       "principioActivo": "FLUMIOXAZIN + PIROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-fierce-rm.svg"
+      "imagenUrl": "/images/products/summit-agro-fierce-rm.png"
     },
     {
       "id": "ins-598",
@@ -5380,7 +5380,7 @@
       "principioActivo": "METRIBUZIN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-ganko.svg"
+      "imagenUrl": "/images/products/summit-agro-ganko.png"
     },
     {
       "id": "ins-599",
@@ -5389,7 +5389,7 @@
       "principioActivo": "FLUMIOXAZIN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-gemmit-top.svg"
+      "imagenUrl": "/images/products/summit-agro-gemmit-top.png"
     },
     {
       "id": "ins-600",
@@ -5398,7 +5398,7 @@
       "principioActivo": "LACTOFEN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-huck.svg"
+      "imagenUrl": "/images/products/summit-agro-huck.png"
     },
     {
       "id": "ins-601",
@@ -5407,7 +5407,7 @@
       "principioActivo": "SULFENTRAZONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-koltar.svg"
+      "imagenUrl": "/images/products/summit-agro-koltar.png"
     },
     {
       "id": "ins-602",
@@ -5416,7 +5416,7 @@
       "principioActivo": "PYROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA, TRIGO",
-      "imagenUrl": "/images/products/summit-agro-koritsu.svg"
+      "imagenUrl": "/images/products/summit-agro-koritsu.png"
     },
     {
       "id": "ins-603",
@@ -5425,7 +5425,7 @@
       "principioActivo": "PYROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-kumite.svg"
+      "imagenUrl": "/images/products/summit-agro-kumite.png"
     },
     {
       "id": "ins-604",
@@ -5434,7 +5434,7 @@
       "principioActivo": "ATRAZINA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-nyambi-flo.svg"
+      "imagenUrl": "/images/products/summit-agro-nyambi-flo.png"
     },
     {
       "id": "ins-605",
@@ -5443,7 +5443,7 @@
       "principioActivo": "METSULFURON + CLORSULFURON",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "TRIGO",
-      "imagenUrl": "/images/products/summit-agro-ramex-top.svg"
+      "imagenUrl": "/images/products/summit-agro-ramex-top.jpg"
     },
     {
       "id": "ins-606",
@@ -5461,7 +5461,7 @@
       "principioActivo": "HALOSULFURON",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-sempra.svg"
+      "imagenUrl": "/images/products/summit-agro-sempra.png"
     },
     {
       "id": "ins-608",
@@ -5470,7 +5470,7 @@
       "principioActivo": "PYROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA, TRIGO, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-yamato-top.svg"
+      "imagenUrl": "/images/products/summit-agro-yamato-top.png"
     },
     {
       "id": "ins-609",
@@ -5479,7 +5479,7 @@
       "principioActivo": "FLUMIOXAZIN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-zenshin.svg"
+      "imagenUrl": "/images/products/summit-agro-zenshin.png"
     },
     {
       "id": "ins-610",
@@ -5497,7 +5497,7 @@
       "principioActivo": "PYROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-bokken.svg"
+      "imagenUrl": "/images/products/summit-agro-bokken.png"
     },
     {
       "id": "ins-612",
@@ -5506,7 +5506,7 @@
       "principioActivo": "CLORANTRANILIPROLE",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-amicor.svg"
+      "imagenUrl": "/images/products/summit-agro-amicor.png"
     },
     {
       "id": "ins-613",
@@ -5515,7 +5515,7 @@
       "principioActivo": "ACETAMIPRID",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-assail.svg"
+      "imagenUrl": "/images/products/summit-agro-assail.png"
     },
     {
       "id": "ins-614",
@@ -5524,7 +5524,7 @@
       "principioActivo": "ACETAMIPRID + BIFENTRIN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-assail-xlt-rm.svg"
+      "imagenUrl": "/images/products/summit-agro-assail-xlt-rm.png"
     },
     {
       "id": "ins-615",
@@ -5542,7 +5542,7 @@
       "principioActivo": "ESFENVALERATO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/summit-agro-hallmark.svg"
+      "imagenUrl": "/images/products/summit-agro-hallmark.png"
     },
     {
       "id": "ins-617",
@@ -5551,7 +5551,7 @@
       "principioActivo": "ESFENVALERATO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-hallmark-top.svg"
+      "imagenUrl": "/images/products/summit-agro-hallmark-top.png"
     },
     {
       "id": "ins-618",
@@ -5560,7 +5560,7 @@
       "principioActivo": "DINOTEFURAN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-idaten.svg"
+      "imagenUrl": "/images/products/summit-agro-idaten.png"
     },
     {
       "id": "ins-619",
@@ -5569,7 +5569,7 @@
       "principioActivo": "BUPROFEZIN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-ishipron.svg"
+      "imagenUrl": "/images/products/summit-agro-ishipron.png"
     },
     {
       "id": "ins-620",
@@ -5578,7 +5578,7 @@
       "principioActivo": "DINOTEFURAN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-kimie.svg"
+      "imagenUrl": "/images/products/summit-agro-kimie.png"
     },
     {
       "id": "ins-621",
@@ -5587,7 +5587,7 @@
       "principioActivo": "BIFENAZATE",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-kudasai.svg"
+      "imagenUrl": "/images/products/summit-agro-kudasai.png"
     },
     {
       "id": "ins-622",
@@ -5596,7 +5596,7 @@
       "principioActivo": "ACETAMIPRID",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-matsuri.svg"
+      "imagenUrl": "/images/products/summit-agro-matsuri.png"
     },
     {
       "id": "ins-623",
@@ -5605,7 +5605,7 @@
       "principioActivo": "ACETAMIPRID + ESFENVALERATO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-retaker.svg"
+      "imagenUrl": "/images/products/summit-agro-retaker.png"
     },
     {
       "id": "ins-624",
@@ -5614,7 +5614,7 @@
       "principioActivo": "DINOTEFURAN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-starkle.svg"
+      "imagenUrl": "/images/products/summit-agro-starkle.png"
     },
     {
       "id": "ins-625",
@@ -5623,7 +5623,7 @@
       "principioActivo": "DINOTEFURAN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-tsuki.svg"
+      "imagenUrl": "/images/products/summit-agro-tsuki.png"
     },
     {
       "id": "ins-626",
@@ -5632,7 +5632,7 @@
       "principioActivo": "FENPIROXIMATO",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/summit-agro-scarmite.svg"
+      "imagenUrl": "/images/products/summit-agro-scarmite.png"
     },
     {
       "id": "ins-627",
@@ -5641,7 +5641,7 @@
       "principioActivo": "EXTRACTOS BOTÁNICOS",
       "categoria": "BIOLÓGICO",
       "cultivosPrincipales": "HORTÍCOLAS",
-      "imagenUrl": "/images/products/summit-agro-epingle-eco.svg"
+      "imagenUrl": "/images/products/summit-agro-epingle-eco.png"
     },
     {
       "id": "ins-628",
@@ -5650,7 +5650,7 @@
       "principioActivo": "TIOFANATO METIL",
       "categoria": "TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/summit-agro-sumieight-mt.svg"
+      "imagenUrl": "/images/products/summit-agro-sumieight-mt.png"
     },
     {
       "id": "ins-629",
@@ -5668,7 +5668,7 @@
       "principioActivo": "FLUDIOXONIL + METALAXIL + INSECTICIDA",
       "categoria": "TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-ishield-plus.svg"
+      "imagenUrl": "/images/products/summit-agro-ishield-plus.png"
     },
     {
       "id": "ins-631",
@@ -5677,7 +5677,7 @@
       "principioActivo": "FLUDIOXONIL + METALAXIL + INSECTICIDA",
       "categoria": "TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/summit-agro-ishield-max.svg"
+      "imagenUrl": "/images/products/summit-agro-ishield-max.png"
     },
     {
       "id": "ins-632",
@@ -5686,7 +5686,7 @@
       "principioActivo": "MEZCLA FUNGICIDA",
       "categoria": "TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/summit-agro-seed-protect.svg"
+      "imagenUrl": "/images/products/summit-agro-seed-protect.png"
     },
     {
       "id": "ins-633",
@@ -7054,7 +7054,7 @@
       "principioActivo": "NUTRIENTES N + S + CA + MG CON TECNOLOGÍA MPPA DUO; FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "FERTILIZANTE",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS; NUTRICIÓN NITROGENADA DE ALTA EFICIENCIA",
-      "imagenUrl": "/images/products/timac-agro-basiduo-azote-pro.svg"
+      "imagenUrl": "/images/products/timac-agro-basiduo-azote-pro.png"
     },
     {
       "id": "ins-785",
@@ -7072,7 +7072,7 @@
       "principioActivo": "7 N – 12 P₂O₅ – 20 K₂O – 11 S – 4,5 CA – 1,5 MG",
       "categoria": "FERTILIZANTE",
       "cultivosPrincipales": "PAPA, CEBADA, ARROZ, AJO Y TABACO",
-      "imagenUrl": "/images/products/timac-agro-basifertil-k-extra-np-plus.svg"
+      "imagenUrl": "/images/products/timac-agro-basifertil-k-extra-np-plus.png"
     },
     {
       "id": "ins-787",
@@ -7081,7 +7081,7 @@
       "principioActivo": "COMPLEJO BIOESTIMULANTE ACTIVADOR DE DEFENSAS NATURALES; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS; TOLERANCIA AL ESTRÉS",
-      "imagenUrl": "/images/products/timac-agro-eurofit-max.svg"
+      "imagenUrl": "/images/products/timac-agro-eurofit-max.png"
     },
     {
       "id": "ins-788",
@@ -7090,7 +7090,7 @@
       "principioActivo": "COMPLEJO FERTIACTYL; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE / TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "GRAMÍNEAS; IMPLANTACIÓN Y DESARROLLO INICIAL",
-      "imagenUrl": "/images/products/timac-agro-fertiactyl-gramineas.svg"
+      "imagenUrl": "/images/products/timac-agro-fertiactyl-gramineas.png"
     },
     {
       "id": "ins-789",
@@ -7099,7 +7099,7 @@
       "principioActivo": "HIERRO (FE) EDDHA 6% + COMPLEJO FERTIACTYL",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "FRUTALES, VID, HORTÍCOLAS Y ORNAMENTALES; DEFICIENCIAS DE HIERRO",
-      "imagenUrl": "/images/products/timac-agro-fertiactyl-green-extreme.svg"
+      "imagenUrl": "/images/products/timac-agro-fertiactyl-green-extreme.png"
     },
     {
       "id": "ins-790",
@@ -7108,7 +7108,7 @@
       "principioActivo": "N 13% + K₂O 5% + COMPLEJO GZA (GLICINA BETAÍNA, ZEATINA, ÁCIDOS HÚMICOS Y FÚLVICOS)",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "ARROZ, HORTÍCOLAS, ALGODÓN, VID Y AJO",
-      "imagenUrl": "/images/products/timac-agro-fertiactyl-gz.svg"
+      "imagenUrl": "/images/products/timac-agro-fertiactyl-gz.png"
     },
     {
       "id": "ins-791",
@@ -7117,7 +7117,7 @@
       "principioActivo": "COMPLEJO FERTIACTYL; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE / TRATAMIENTO DE SEMILLAS",
       "cultivosPrincipales": "LEGUMINOSAS; IMPLANTACIÓN Y DESARROLLO INICIAL",
-      "imagenUrl": "/images/products/timac-agro-fertiactyl-leguminosas.svg"
+      "imagenUrl": "/images/products/timac-agro-fertiactyl-leguminosas.png"
     },
     {
       "id": "ins-792",
@@ -7126,7 +7126,7 @@
       "principioActivo": "K₂O 30% + S 12% + COMPLEJO BIOESTIMULANTE",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "PAPA, CEBOLLA, HORTÍCOLAS, NOGAL Y VID",
-      "imagenUrl": "/images/products/timac-agro-fertiactyl-record.svg"
+      "imagenUrl": "/images/products/timac-agro-fertiactyl-record.png"
     },
     {
       "id": "ins-793",
@@ -7135,7 +7135,7 @@
       "principioActivo": "16 N – 40 P₂O₅ – 3,8 S – 1,7 MG – 2,3 ZN",
       "categoria": "FERTILIZANTE MICROGRANULADO",
       "cultivosPrincipales": "MAÍZ, TRIGO, SOJA, CEBADA Y GIRASOL",
-      "imagenUrl": "/images/products/timac-agro-greenstart.svg"
+      "imagenUrl": "/images/products/timac-agro-greenstart.png"
     },
     {
       "id": "ins-794",
@@ -7144,7 +7144,7 @@
       "principioActivo": "CA 10,5% + PRECURSOR DE AUXINAS",
       "categoria": "FERTILIZANTE PARA FERTIRRIGACIÓN",
       "cultivosPrincipales": "MELÓN, NOGAL, SANDÍA, AJO Y FRUTALES",
-      "imagenUrl": "/images/products/timac-agro-ksc-adur.svg"
+      "imagenUrl": "/images/products/timac-agro-ksc-adur.png"
     },
     {
       "id": "ins-795",
@@ -7153,7 +7153,7 @@
       "principioActivo": "14 N – 40 P₂O₅ – 5 K₂O – 3,2 S – 0,1 B – 0,05 CU – 0,1 FE – 0,01 MO – 0,1 ZN",
       "categoria": "FERTILIZANTE HIDROSOLUBLE",
       "cultivosPrincipales": "AJO, FRUTALES, TOMATE, PAPA Y CEREZO; PRIMERA ETAPA DEL CULTIVO",
-      "imagenUrl": "/images/products/timac-agro-ksc-i.svg"
+      "imagenUrl": "/images/products/timac-agro-ksc-i.png"
     },
     {
       "id": "ins-796",
@@ -7162,7 +7162,7 @@
       "principioActivo": "23 N – 5 P₂O₅ – 5 K₂O – 11 S – 0,1 FE – 0,05 MN – 0,1 ZN",
       "categoria": "FERTILIZANTE HIDROSOLUBLE",
       "cultivosPrincipales": "NOGAL, AJO, FRUTALES, TOMATE Y PAPA; CRECIMIENTO VEGETATIVO",
-      "imagenUrl": "/images/products/timac-agro-ksc-ii.svg"
+      "imagenUrl": "/images/products/timac-agro-ksc-ii.png"
     },
     {
       "id": "ins-797",
@@ -7171,7 +7171,7 @@
       "principioActivo": "15 N – 5 P₂O₅ – 35 K₂O + MICRONUTRIENTES (FE, MO; SEGÚN FICHA TÉCNICA)",
       "categoria": "FERTILIZANTE HIDROSOLUBLE",
       "cultivosPrincipales": "NOGAL, AJO, FRUTALES, TOMATE Y PAPA; ETAPAS DE ALTA DEMANDA DE K",
-      "imagenUrl": "/images/products/timac-agro-ksc-iii.svg"
+      "imagenUrl": "/images/products/timac-agro-ksc-iii.png"
     },
     {
       "id": "ins-798",
@@ -7180,7 +7180,7 @@
       "principioActivo": "COMPLEJO BIOESTIMULANTE ACIDIFICANTE; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE / ACIDIFICANTE",
       "cultivosPrincipales": "MAÍZ, FRUTALES, TRIGO, SOJA Y CEBADA; APLICACIONES DE BARBECHO Y FOLIARES",
-      "imagenUrl": "/images/products/timac-agro-physio-h.svg"
+      "imagenUrl": "/images/products/timac-agro-physio-h.png"
     },
     {
       "id": "ins-799",
@@ -7189,7 +7189,7 @@
       "principioActivo": "NPK 2-0-3 + MN 1,2% + FRACCIONES ORGÁNICAS DERIVADAS DE ALGAS",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "MAÍZ, SOJA, CEBADA, GIRASOL Y ARROZ",
-      "imagenUrl": "/images/products/timac-agro-progen-detox.svg"
+      "imagenUrl": "/images/products/timac-agro-progen-detox.png"
     },
     {
       "id": "ins-800",
@@ -7198,7 +7198,7 @@
       "principioActivo": "COMPLEJO SEACTIV; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS; CUAJE Y RETENCIÓN FLORAL",
-      "imagenUrl": "/images/products/timac-agro-seactiv-fix-ng.svg"
+      "imagenUrl": "/images/products/timac-agro-seactiv-fix-ng.png"
     },
     {
       "id": "ins-801",
@@ -7207,7 +7207,7 @@
       "principioActivo": "B 5,7% + MO 0,35% + COMPLEJO SEACTIV",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "OLIVO, HORTÍCOLAS, VID, MAÍZ Y FRUTALES",
-      "imagenUrl": "/images/products/timac-agro-seactiv-gold-bmo.svg"
+      "imagenUrl": "/images/products/timac-agro-seactiv-gold-bmo.png"
     },
     {
       "id": "ins-802",
@@ -7216,7 +7216,7 @@
       "principioActivo": "3 N – 15 P₂O₅ – 4,7 ZN + COMPLEJO SEACTIV",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "DURAZNO, MAÍZ, TRIGO, CEBADA Y ARROZ",
-      "imagenUrl": "/images/products/timac-agro-seactiv-oris.svg"
+      "imagenUrl": "/images/products/timac-agro-seactiv-oris.png"
     },
     {
       "id": "ins-803",
@@ -7225,7 +7225,7 @@
       "principioActivo": "5 N – 4 K₂O – 5 B – 0,2 MO + COMPLEJO SEACTIV",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "SOJA, MANÍ, GIRASOL, CEREALES Y HORTÍCOLAS",
-      "imagenUrl": "/images/products/timac-agro-seactiv-quality-ng.svg"
+      "imagenUrl": "/images/products/timac-agro-seactiv-quality-ng.png"
     },
     {
       "id": "ins-804",
@@ -7234,7 +7234,7 @@
       "principioActivo": "COMPLEJO SEACTIV; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS; ESTRÉS ABIÓTICO Y TRANSPORTE DE NUTRIENTES",
-      "imagenUrl": "/images/products/timac-agro-seactiv-vital.svg"
+      "imagenUrl": "/images/products/timac-agro-seactiv-vital.png"
     },
     {
       "id": "ins-805",
@@ -7243,7 +7243,7 @@
       "principioActivo": "N + S; BIO-NUTRIENTE ACIDIFICANTE, FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "FERTILIZANTE LÍQUIDO / FERTIRRIGACIÓN",
       "cultivosPrincipales": "CULTIVOS FERTIRRIGADOS; NUTRICIÓN N-S CONTROLADA",
-      "imagenUrl": "/images/products/timac-agro-sulfacid-lcn.svg"
+      "imagenUrl": "/images/products/timac-agro-sulfacid-lcn.png"
     },
     {
       "id": "ins-806",
@@ -7252,7 +7252,7 @@
       "principioActivo": "22 N – 10 S – 3,6 CA – 2 MG",
       "categoria": "FERTILIZANTE GRANULADO",
       "cultivosPrincipales": "TRIGO, PAPA, CEBADA, CAÑA DE AZÚCAR Y VID",
-      "imagenUrl": "/images/products/timac-agro-sulfammo-meta-22.svg"
+      "imagenUrl": "/images/products/timac-agro-sulfammo-meta-22.png"
     },
     {
       "id": "ins-807",
@@ -7261,7 +7261,7 @@
       "principioActivo": "29 N – 7,3 S – 3,1 CA – 2 MG",
       "categoria": "FERTILIZANTE GRANULADO",
       "cultivosPrincipales": "PAPA, CAÑA DE AZÚCAR, VID, AJO Y MAÍZ",
-      "imagenUrl": "/images/products/timac-agro-sulfammo-meta-29.svg"
+      "imagenUrl": "/images/products/timac-agro-sulfammo-meta-29.png"
     },
     {
       "id": "ins-808",
@@ -7270,7 +7270,7 @@
       "principioActivo": "3 N – 25 P₂O₅ – 7 S – 16,5 CA + TECNOLOGÍA CSP",
       "categoria": "FERTILIZANTE FOSFATADO GRANULADO",
       "cultivosPrincipales": "TOMATE, PAPA, SOJA, HORTÍCOLAS Y MAÍZ",
-      "imagenUrl": "/images/products/timac-agro-top-phos-280-hp.svg"
+      "imagenUrl": "/images/products/timac-agro-top-phos-280-hp.png"
     },
     {
       "id": "ins-809",
@@ -7279,7 +7279,7 @@
       "principioActivo": "7 N – 24 P₂O₅ – 7 S – 11 CA – 0,2 CU – 0,5 MN – 0,5 ZN – 0,1 B + TECNOLOGÍA CSP",
       "categoria": "FERTILIZANTE FOSFATADO GRANULADO",
       "cultivosPrincipales": "TRIGO, TOMATE, PAPA, SOJA Y HORTÍCOLAS",
-      "imagenUrl": "/images/products/timac-agro-top-phos-724.svg"
+      "imagenUrl": "/images/products/timac-agro-top-phos-724.png"
     },
     {
       "id": "ins-810",
@@ -7288,7 +7288,7 @@
       "principioActivo": "COMPLEJO BIOESTIMULANTE ANTIOXIDANTE; COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS; PROTECCIÓN FRENTE A DISTINTOS TIPOS DE ESTRÉS",
-      "imagenUrl": "/images/products/timac-agro-vitalfit.svg"
+      "imagenUrl": "/images/products/timac-agro-vitalfit.png"
     },
     {
       "id": "ins-811",
@@ -7306,7 +7306,7 @@
       "principioActivo": "COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-rizospray-zen.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-zen.png"
     },
     {
       "id": "ins-813",
@@ -7315,7 +7315,7 @@
       "principioActivo": "BEAUVERIA BASSIANA; FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "BIOCONTROL / BIOINSECTICIDA",
       "cultivosPrincipales": "CULTIVOS SEGÚN REGISTRO",
-      "imagenUrl": "/images/products/rizobacter-rizoveria.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoveria.png"
     },
     {
       "id": "ins-814",
@@ -7324,7 +7324,7 @@
       "principioActivo": "BRADYRHIZOBIUM JAPONICUM + TECNOLOGÍA DE BIOINDUCCIÓN",
       "categoria": "INOCULANTE / BIOINDUCTOR",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/rizobacter-signum.svg"
+      "imagenUrl": "/images/products/rizobacter-signum.png"
     },
     {
       "id": "ins-815",
@@ -7333,7 +7333,7 @@
       "principioActivo": "BRADYRHIZOBIUM JAPONICUM",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-dakar.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-dakar.png"
     },
     {
       "id": "ins-816",
@@ -7342,7 +7342,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP.; TECNOLOGÍA LLI",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "SOJA / GARBANZO SEGÚN FORMULACIÓN",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-lli.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-lli.png"
     },
     {
       "id": "ins-817",
@@ -7351,7 +7351,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP. 1×10¹⁰ BACTERIAS/ML + TECNOLOGÍA TOP",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "SOJA, GARBANZO Y LEGUMBRES",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-top.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-top.png"
     },
     {
       "id": "ins-818",
@@ -7360,7 +7360,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP.",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "SOJA / MANÍ SEGÚN FORMULACIÓN",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-surco.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-surco.png"
     },
     {
       "id": "ins-819",
@@ -7369,7 +7369,7 @@
       "principioActivo": "RIZOBIOS ESPECÍFICOS + TECNOLOGÍA TOP",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "LEGUMBRES",
-      "imagenUrl": "/images/products/rizobacter-rilegum-top.svg"
+      "imagenUrl": "/images/products/rizobacter-rilegum-top.png"
     },
     {
       "id": "ins-820",
@@ -7378,7 +7378,7 @@
       "principioActivo": "RHIZOBIUM LEGUMINOSARUM + BIOINDUCCIÓN",
       "categoria": "INOCULANTE / BIOINDUCTOR",
       "cultivosPrincipales": "ARVEJA",
-      "imagenUrl": "/images/products/rizobacter-signum-arveja.svg"
+      "imagenUrl": "/images/products/rizobacter-signum-arveja.png"
     },
     {
       "id": "ins-821",
@@ -7387,7 +7387,7 @@
       "principioActivo": "BRADYRHIZOBIUM JAPONICUM + PSEUDOMONAS PERGAMINENSIS",
       "categoria": "INOCULANTE / BIOINSUMO",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/rizobacter-rizomix-soja.svg"
+      "imagenUrl": "/images/products/rizobacter-rizomix-soja.png"
     },
     {
       "id": "ins-822",
@@ -7396,7 +7396,7 @@
       "principioActivo": "6 BACTERIAS HOMO/HETEROFERMENTATIVAS + 8% ENZIMAS",
       "categoria": "INOCULANTE PARA ENSILADO",
       "cultivosPrincipales": "FORRAJES",
-      "imagenUrl": "/images/products/rizobacter-rizosil.svg"
+      "imagenUrl": "/images/products/rizobacter-rizosil.jpg"
     },
     {
       "id": "ins-823",
@@ -7405,7 +7405,7 @@
       "principioActivo": "MESORHIZOBIUM CICERII + TECNOLOGÍA LLI",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "GARBANZO",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-lli-garbanzo.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-lli-garbanzo.png"
     },
     {
       "id": "ins-824",
@@ -7414,7 +7414,7 @@
       "principioActivo": "PSEUDOMONAS FLUORESCENS",
       "categoria": "INOCULANTE / PROMOTOR",
       "cultivosPrincipales": "GIRASOL",
-      "imagenUrl": "/images/products/rizobacter-rizofos-liq-girasol.svg"
+      "imagenUrl": "/images/products/rizobacter-rizofos-liq-girasol.png"
     },
     {
       "id": "ins-825",
@@ -7423,7 +7423,7 @@
       "principioActivo": "RHIZOBIUM LEGUMINOSARUM BV. VICIAE + BIOINDUCCIÓN",
       "categoria": "INOCULANTE / BIOINDUCTOR",
       "cultivosPrincipales": "VICIA",
-      "imagenUrl": "/images/products/rizobacter-signum-vicia.svg"
+      "imagenUrl": "/images/products/rizobacter-signum-vicia.png"
     },
     {
       "id": "ins-826",
@@ -7432,7 +7432,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP. + TECNOLOGÍA LLI",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "MANÍ",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-lli-mani.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-lli-mani.png"
     },
     {
       "id": "ins-827",
@@ -7441,7 +7441,7 @@
       "principioActivo": "RIZOBIOS ESPECÍFICOS; FORMULACIÓN LÍQUIDA",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "LEGUMINOSAS",
-      "imagenUrl": "/images/products/rizobacter-ribol.svg"
+      "imagenUrl": "/images/products/rizobacter-ribol.jpg"
     },
     {
       "id": "ins-828",
@@ -7450,7 +7450,7 @@
       "principioActivo": "MESORHIZOBIUM LOTI",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "LOTUS",
-      "imagenUrl": "/images/products/rizobacter-rilotus.svg"
+      "imagenUrl": "/images/products/rizobacter-rilotus.jpg"
     },
     {
       "id": "ins-829",
@@ -7459,7 +7459,7 @@
       "principioActivo": "SINORHIZOBIUM MELILOTI",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "ALFALFA",
-      "imagenUrl": "/images/products/rizobacter-rialfa.svg"
+      "imagenUrl": "/images/products/rizobacter-rialfa.jpg"
     },
     {
       "id": "ins-830",
@@ -7468,7 +7468,7 @@
       "principioActivo": "MESORHIZOBIUM CICERII + TOP",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "GARBANZO",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-top-garbanzo.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-top-garbanzo.png"
     },
     {
       "id": "ins-831",
@@ -7477,7 +7477,7 @@
       "principioActivo": "MESORHIZOBIUM CICERII + BIOINDUCCIÓN",
       "categoria": "INOCULANTE / BIOINDUCTOR",
       "cultivosPrincipales": "GARBANZO",
-      "imagenUrl": "/images/products/rizobacter-signum-garbanzo.svg"
+      "imagenUrl": "/images/products/rizobacter-signum-garbanzo.png"
     },
     {
       "id": "ins-832",
@@ -7486,7 +7486,7 @@
       "principioActivo": "RHIZOBIUM TROPICI + TOP",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "POROTO",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-top-poroto.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-top-poroto.png"
     },
     {
       "id": "ins-833",
@@ -7495,7 +7495,7 @@
       "principioActivo": "PSEUDOMONAS FLUORESCENS",
       "categoria": "INOCULANTE / PROMOTOR",
       "cultivosPrincipales": "TRIGO",
-      "imagenUrl": "/images/products/rizobacter-rizofos-trigo.svg"
+      "imagenUrl": "/images/products/rizobacter-rizofos-trigo.png"
     },
     {
       "id": "ins-834",
@@ -7504,7 +7504,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP.",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "MANÍ",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-surco-mani.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-surco-mani.png"
     },
     {
       "id": "ins-835",
@@ -7513,7 +7513,7 @@
       "principioActivo": "BRADYRHIZOBIUM SP. ESPECÍFICO + TOP",
       "categoria": "INOCULANTE",
       "cultivosPrincipales": "POROTO MUNG",
-      "imagenUrl": "/images/products/rizobacter-rizoliq-top-poroto-mung.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoliq-top-poroto-mung.png"
     },
     {
       "id": "ins-836",
@@ -7522,7 +7522,7 @@
       "principioActivo": "PSEUDOMONAS FLUORESCENS",
       "categoria": "INOCULANTE / PROMOTOR",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/rizobacter-rizofos-maiz.svg"
+      "imagenUrl": "/images/products/rizobacter-rizofos-maiz.png"
     },
     {
       "id": "ins-837",
@@ -7531,7 +7531,7 @@
       "principioActivo": "TRICHODERMA AFROHARZIANUM TH2 + SEDAXANE",
       "categoria": "FUNGICIDA BIOLÓGICO-QUÍMICO / TERÁPICO",
       "cultivosPrincipales": "TRIGO Y CEBADA",
-      "imagenUrl": "/images/products/rizobacter-rizoderma-sx.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoderma-sx.png"
     },
     {
       "id": "ins-838",
@@ -7540,7 +7540,7 @@
       "principioActivo": "FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "TERÁPICO DE SEMILLAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-compinche-sx.svg"
+      "imagenUrl": "/images/products/rizobacter-compinche-sx.png"
     },
     {
       "id": "ins-839",
@@ -7549,7 +7549,7 @@
       "principioActivo": "FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "TERÁPICO DE SEMILLAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-compinche.svg"
+      "imagenUrl": "/images/products/rizobacter-compinche.png"
     },
     {
       "id": "ins-840",
@@ -7558,7 +7558,7 @@
       "principioActivo": "FLUDIOXONIL 2,5 G + METALAXIL-M 2,0 G + TIABENDAZOL 15 G",
       "categoria": "FUNGICIDA / TERÁPICO",
       "cultivosPrincipales": "SOJA / GARBANZO SEGÚN REGISTRO",
-      "imagenUrl": "/images/products/rizobacter-maxim-evolution.svg"
+      "imagenUrl": "/images/products/rizobacter-maxim-evolution.png"
     },
     {
       "id": "ins-841",
@@ -7567,7 +7567,7 @@
       "principioActivo": "FLUDIOXONIL 2,5 G + METALAXIL-M 3,75 G",
       "categoria": "FUNGICIDA / TERÁPICO",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/rizobacter-maxim-rfc.svg"
+      "imagenUrl": "/images/products/rizobacter-maxim-rfc.png"
     },
     {
       "id": "ins-842",
@@ -7576,7 +7576,7 @@
       "principioActivo": "COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "FUNGICIDA / TERÁPICO",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-maxim-integral.svg"
+      "imagenUrl": "/images/products/rizobacter-maxim-integral.jpg"
     },
     {
       "id": "ins-843",
@@ -7585,7 +7585,7 @@
       "principioActivo": "TIRAM + CARBENDAZIM; FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "FUNGICIDA / TERÁPICO",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-ritiramcarb-plus.svg"
+      "imagenUrl": "/images/products/rizobacter-ritiramcarb-plus.png"
     },
     {
       "id": "ins-844",
@@ -7594,7 +7594,7 @@
       "principioActivo": "FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "TERÁPICO DE SEMILLAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-tenacius-sx.svg"
+      "imagenUrl": "/images/products/rizobacter-tenacius-sx.png"
     },
     {
       "id": "ins-845",
@@ -7603,7 +7603,7 @@
       "principioActivo": "FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "TERÁPICO DE SEMILLAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-tenacius.svg"
+      "imagenUrl": "/images/products/rizobacter-tenacius.png"
     },
     {
       "id": "ins-846",
@@ -7612,7 +7612,7 @@
       "principioActivo": "TRICHODERMA AFROHARZIANUM (TH2)",
       "categoria": "BIOFUNGICIDA / TERÁPICO",
       "cultivosPrincipales": "SOJA, TRIGO Y CEBADA",
-      "imagenUrl": "/images/products/rizobacter-rizoderma.svg"
+      "imagenUrl": "/images/products/rizobacter-rizoderma.png"
     },
     {
       "id": "ins-847",
@@ -7630,7 +7630,7 @@
       "principioActivo": "FORMULACIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "TERÁPICO DE SEMILLAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-suren-plus.svg"
+      "imagenUrl": "/images/products/rizobacter-suren-plus.jpg"
     },
     {
       "id": "ins-849",
@@ -7639,7 +7639,7 @@
       "principioActivo": "NUTRIENTES/BIOESTIMULANTES SEGÚN FICHA TÉCNICA",
       "categoria": "BIOESTIMULANTE / NUTRICIÓN",
       "cultivosPrincipales": "TRATAMIENTO DE SEMILLAS",
-      "imagenUrl": "/images/products/rizobacter-vitagrow-ts.svg"
+      "imagenUrl": "/images/products/rizobacter-vitagrow-ts.png"
     },
     {
       "id": "ins-850",
@@ -7648,7 +7648,7 @@
       "principioActivo": "N + P + S + MICRONUTRIENTES + BACILLUS SPP.",
       "categoria": "FERTILIZANTE MICROGRANULADO BIOLÓGICO",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-microstar-cmb-bio.svg"
+      "imagenUrl": "/images/products/rizobacter-microstar-cmb-bio.png"
     },
     {
       "id": "ins-851",
@@ -7657,7 +7657,7 @@
       "principioActivo": "N + P + S + ZN + 4 BACTERIAS BACILLUS",
       "categoria": "FERTILIZANTE MICROGRANULADO BIOLÓGICO",
       "cultivosPrincipales": "ARROZ, CEBADA, FRUTALES, GIRASOL, LEGUMBRES, MAÍZ, PAPA, PASTURAS, SOJA, SORGO, TRIGO Y VERDEOS",
-      "imagenUrl": "/images/products/rizobacter-microstar-pz-bio.svg"
+      "imagenUrl": "/images/products/rizobacter-microstar-pz-bio.png"
     },
     {
       "id": "ins-852",
@@ -7666,7 +7666,7 @@
       "principioActivo": "MACRO/MICRONUTRIENTES SEGÚN FICHA TÉCNICA",
       "categoria": "FERTILIZANTE FOLIAR",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-vitagrow.svg"
+      "imagenUrl": "/images/products/rizobacter-vitagrow.png"
     },
     {
       "id": "ins-853",
@@ -7675,7 +7675,7 @@
       "principioActivo": "N + P + S + MICRONUTRIENTES",
       "categoria": "FERTILIZANTE MICROGRANULADO",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-microstar-cmb.svg"
+      "imagenUrl": "/images/products/rizobacter-microstar-cmb.png"
     },
     {
       "id": "ins-854",
@@ -7684,7 +7684,7 @@
       "principioActivo": "N + P + S + ZN",
       "categoria": "FERTILIZANTE MICROGRANULADO",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-microstar-pz.svg"
+      "imagenUrl": "/images/products/rizobacter-microstar-pz.png"
     },
     {
       "id": "ins-855",
@@ -7693,7 +7693,7 @@
       "principioActivo": "ZINC + NUTRIENTES SEGÚN FICHA TÉCNICA",
       "categoria": "FERTILIZANTE / NUTRICIÓN",
       "cultivosPrincipales": "CULTIVOS CON REQUERIMIENTO DE ZN",
-      "imagenUrl": "/images/products/rizobacter-status-zn.svg"
+      "imagenUrl": "/images/products/rizobacter-status-zn.png"
     },
     {
       "id": "ins-856",
@@ -7702,7 +7702,7 @@
       "principioActivo": "COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "MANÍ",
-      "imagenUrl": "/images/products/rizobacter-rizospray-pro-mani.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-pro-mani.png"
     },
     {
       "id": "ins-857",
@@ -7711,7 +7711,7 @@
       "principioActivo": "ADYUVANTE MULTIFUNCIÓN LIBRE DE NONIL FENOL",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-rizospray-integrum.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-integrum.png"
     },
     {
       "id": "ins-858",
@@ -7720,7 +7720,7 @@
       "principioActivo": "COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-rizospray-extremo.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-extremo.png"
     },
     {
       "id": "ins-859",
@@ -7729,7 +7729,7 @@
       "principioActivo": "CORRECTORES/SECUESTRANTES DE CATIONES",
       "categoria": "ADYUVANTE / ACONDICIONADOR",
       "cultivosPrincipales": "CALDOS DE PULVERIZACIÓN",
-      "imagenUrl": "/images/products/rizobacter-rizospray-corrector-secuestrante.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-corrector-secuestrante.png"
     },
     {
       "id": "ins-860",
@@ -7738,7 +7738,7 @@
       "principioActivo": "COMPOSICIÓN SEGÚN FICHA TÉCNICA",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-eco-rizospray.svg"
+      "imagenUrl": "/images/products/rizobacter-eco-rizospray.png"
     },
     {
       "id": "ins-861",
@@ -7756,7 +7756,7 @@
       "principioActivo": "AGENTES ANTIESPUMANTES",
       "categoria": "ADYUVANTE / ANTIESPUMANTE",
       "cultivosPrincipales": "CALDOS DE PULVERIZACIÓN",
-      "imagenUrl": "/images/products/rizobacter-antifoam-rizospray.svg"
+      "imagenUrl": "/images/products/rizobacter-antifoam-rizospray.jpg"
     },
     {
       "id": "ins-863",
@@ -7765,7 +7765,7 @@
       "principioActivo": "SULFATO DE AMONIO + ACONDICIONADORES",
       "categoria": "ADYUVANTE / ACONDICIONADOR",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-rizospray-sulfo.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-sulfo.jpg"
     },
     {
       "id": "ins-864",
@@ -7774,7 +7774,7 @@
       "principioActivo": "AGENTES LIMPIADORES SEGÚN FICHA TÉCNICA",
       "categoria": "LIMPIADOR DE EQUIPOS AGRÍCOLAS",
       "cultivosPrincipales": "EQUIPOS DE PULVERIZACIÓN",
-      "imagenUrl": "/images/products/rizobacter-rizospray-cleaner-advance-smart.svg"
+      "imagenUrl": "/images/products/rizobacter-rizospray-cleaner-advance-smart.png"
     },
     {
       "id": "ins-865",
@@ -7783,7 +7783,7 @@
       "principioActivo": "ACEITE COADYUVANTE SEGÚN FICHA TÉCNICA",
       "categoria": "ADYUVANTE",
       "cultivosPrincipales": "APLICACIONES FITOSANITARIAS",
-      "imagenUrl": "/images/products/rizobacter-rizo-oil.svg"
+      "imagenUrl": "/images/products/rizobacter-rizo-oil.png"
     },
     {
       "id": "ins-866",
@@ -7792,7 +7792,7 @@
       "principioActivo": "PRINCIPIO ACTIVO SEGÚN FICHA TÉCNICA",
       "categoria": "INSECTICIDA / CONTROL DE PLAGAS",
       "cultivosPrincipales": "SEGÚN MARBETE",
-      "imagenUrl": "/images/products/rizobacter-balboa.svg"
+      "imagenUrl": "/images/products/rizobacter-balboa.png"
     },
     {
       "id": "ins-867",
@@ -7801,7 +7801,7 @@
       "principioActivo": "CEBO MOLUSQUICIDA; PRINCIPIO ACTIVO SEGÚN FICHA TÉCNICA",
       "categoria": "MOLUSQUICIDA",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-clartex-r-tds.svg"
+      "imagenUrl": "/images/products/rizobacter-clartex-r-tds.png"
     },
     {
       "id": "ins-868",
@@ -7810,7 +7810,7 @@
       "principioActivo": "CEBO PARA CONTROL DE PLAGAS; PRINCIPIO ACTIVO SEGÚN FICHA TÉCNICA",
       "categoria": "CONTROL DE PLAGAS",
       "cultivosPrincipales": "CULTIVOS AGRÍCOLAS",
-      "imagenUrl": "/images/products/rizobacter-clartex-xtra.svg"
+      "imagenUrl": "/images/products/rizobacter-clartex-xtra.png"
     },
     {
       "id": "ins-869",
@@ -7819,7 +7819,7 @@
       "principioActivo": "FOSFURO DE ALUMINIO; LIBERA FOSFINA",
       "categoria": "FUMIGANTE",
       "cultivosPrincipales": "GRANOS ALMACENADOS",
-      "imagenUrl": "/images/products/rizobacter-phosgas.svg"
+      "imagenUrl": "/images/products/rizobacter-phosgas.png"
     },
     {
       "id": "ins-870",
@@ -7828,7 +7828,7 @@
       "principioActivo": "PIRIMIFOS-METIL 50%",
       "categoria": "INSECTICIDA / ACARICIDA",
       "cultivosPrincipales": "GRANOS ALMACENADOS",
-      "imagenUrl": "/images/products/rizobacter-actellic-50.svg"
+      "imagenUrl": "/images/products/rizobacter-actellic-50.png"
     },
     {
       "id": "ins-871",
