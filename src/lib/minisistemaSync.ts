@@ -1,4 +1,10 @@
-import { FactoryProduct } from "@/types/admin";
+import {
+  AdminClient,
+  AdminEstablishment,
+  AdminQuotationReceived,
+  FactoryAccount,
+  FactoryProduct,
+} from "@/types/admin";
 import { initialFactoryProducts } from "@/data/factoryData";
 
 export const MINISISTEMA_BASE_URL = (
@@ -26,6 +32,108 @@ export interface MiniSistemaCampoDirectoProducto {
   imagenSource?: "oficial" | "web" | "upload" | "" | string;
 }
 
+export interface MiniSistemaEstablecimiento {
+  id: string;
+  nombre: string;
+  provincia: string;
+  localidad: string;
+  hectareas: number;
+  cultivoPrincipal: string;
+  actividad?: string;
+  coordenadas?: string;
+  linkMaps?: string;
+  referenciaAcceso?: string;
+  tipoDescarga?: string;
+  esPrincipal?: boolean;
+}
+
+export interface MiniSistemaProductor {
+  id: string;
+  usuario?: string;
+  passwordHash?: string;
+  authProvider?: "local" | "google";
+  cuit: string;
+  razonSocial: string;
+  apellidos: string;
+  nombres: string;
+  fechaNacimiento?: string;
+  dni: string;
+  condicionIva?: string;
+  email: string;
+  telefono?: string;
+  whatsapp: string;
+  provincia: string;
+  localidad: string;
+  codigoPostal: string;
+  direccion?: string;
+  actividadPrincipal?: string;
+  horariosPreferidos?: string[];
+  validadoAfip: boolean;
+  estado?: "ACTIVO" | "INACTIVO";
+  observaciones?: string;
+  establecimientos: MiniSistemaEstablecimiento[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface MiniSistemaEmpresa {
+  id: string;
+  nombre: string;
+  razonSocial?: string;
+  rubroPrincipal?: "Insumos" | "Semillas";
+  cuit: string;
+  contacto: string;
+  telefono: string;
+  email: string;
+  direccion?: string;
+  localidad?: string;
+  provincia?: string;
+  usuario: string;
+  claveActiva: string;
+  fechaAlta?: string;
+  activo: boolean;
+  productosCount?: number;
+}
+
+export interface MiniSistemaCotizacion {
+  id: string;
+  numero: string;
+  fecha: string;
+  tipo: "RECIBIDA" | "ENVIADA";
+  operacion?: "COMPRA" | "VENTA";
+  cuit: string;
+  razonSocial: string;
+  productorNombre: string;
+  productorEmail: string;
+  productorWhatsapp: string;
+  establecimientoNombre: string;
+  establecimientoLocalidad: string;
+  coordenadasGps?: string;
+  linkMaps?: string;
+  referenciaAcceso?: string;
+  tipoDescarga?: string;
+  items: {
+    productoId: string;
+    nombre: string;
+    categoria: string;
+    empresa?: string;
+    tipo?: "insumo" | "semilla" | "grano";
+    dosis: string;
+    cantidad: number;
+    unidad: string;
+    precioUnitarioUsd: number;
+    subtotalUsd: number;
+    detalle?: string;
+  }[];
+  totalUsd: number;
+  formaPago: string;
+  plazoDias: number;
+  estado: "PENDIENTE" | "EN_COTIZACION" | "APROBADA" | "RECHAZADA" | "FACTURADA";
+  observaciones?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 const initialById = new Map<string, FactoryProduct>();
 const initialByKey = new Map<string, FactoryProduct>();
 
@@ -50,15 +158,12 @@ export function resolveMiniSistemaImageUrl(
 ): string {
   const clean = String(rawUrl || "").trim();
   if (clean && !clean.includes("unsplash.com")) {
-    // Subida local en MiniSistema (almacenada en media DB de Supabase)
     if (clean.startsWith("/sistema/assets/")) {
       return `${MINISISTEMA_BASE_URL}${clean}`;
     }
-    // Ruta relativa de otro asset de MiniSistema (distinto de /images/ locales de Campo Directo)
     if (clean.startsWith("/") && !clean.startsWith("/images/")) {
       return `${MINISISTEMA_BASE_URL}${clean}`;
     }
-    // Imagen oficial de Campo Directo almacenada con dominio absoluto -> normalizar a ruta relativa local
     const cdOriginMatch = clean.match(/^https?:\/\/(?:www\.)?campodirecto\.ar(\/.*)$/i);
     if (cdOriginMatch) {
       return cdOriginMatch[1];
@@ -81,6 +186,35 @@ function formatDateAr(isoOrDate?: string): string {
     .padStart(2, "0")}/${d.getFullYear()}`;
 }
 
+async function msFetchJson<T = any>(
+  pathWithQuery: string,
+  options?: { method?: "GET" | "POST"; body?: unknown; timeoutMs?: number }
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), options?.timeoutMs ?? 12000);
+  try {
+    const res = await fetch(`${MINISISTEMA_BASE_URL}${pathWithQuery}`, {
+      method: options?.method || "GET",
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        ...(options?.body ? { "Content-Type": "application/json" } : {}),
+      },
+      body: options?.body ? JSON.stringify(options.body) : undefined,
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`MiniSistema respondió HTTP ${res.status}`);
+    }
+    return (await res.json()) as T;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* ============================================================================
+   1. CATÁLOGO DE PRODUCTOS (902 INSUMOS + 213 SEMILLAS)
+   ============================================================================ */
 export function mapMiniSistemaToFactoryProduct(
   p: MiniSistemaCampoDirectoProducto,
   updatedAt?: string
@@ -180,50 +314,25 @@ export async function fetchLiveFactoryProductsFromMiniSistema(): Promise<{
   products: FactoryProduct[];
   updatedAt: string;
 }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const json = await msFetchJson<any>(`/api/campo-directo?action=catalog&_t=${Date.now()}`);
+  const rawProducts: MiniSistemaCampoDirectoProducto[] | null = Array.isArray(json?.productos)
+    ? json.productos
+    : Array.isArray(json?.data?.productos)
+      ? json.data.productos
+      : null;
 
-  try {
-    const url = `${MINISISTEMA_BASE_URL}/api/campo-directo?action=catalog&_t=${Date.now()}`;
-    const res = await fetch(url, {
-      method: "GET",
-      cache: "no-store",
-      headers: {
-        Accept: "application/json",
-      },
-      signal: controller.signal,
-    });
-
-    if (!res.ok) {
-      throw new Error(`MiniSistema respondió HTTP ${res.status}`);
-    }
-
-    const json = await res.json();
-    const rawProducts: MiniSistemaCampoDirectoProducto[] | null = Array.isArray(json?.productos)
-      ? json.productos
-      : Array.isArray(json?.data?.productos)
-        ? json.data.productos
-        : null;
-
-    if (!rawProducts || rawProducts.length === 0) {
-      throw new Error("MiniSistema devolvió un catálogo vacío o inválido.");
-    }
-
-    const updatedAt = String(json?.updatedAt || json?.data?.updatedAt || new Date().toISOString());
-    const products = rawProducts.map((p) => mapMiniSistemaToFactoryProduct(p, updatedAt));
-
-    return { products, updatedAt };
-  } finally {
-    clearTimeout(timer);
+  if (!rawProducts || rawProducts.length === 0) {
+    throw new Error("MiniSistema devolvió un catálogo vacío o inválido.");
   }
+
+  const updatedAt = String(json?.updatedAt || json?.data?.updatedAt || new Date().toISOString());
+  const products = rawProducts.map((p) => mapMiniSistemaToFactoryProduct(p, updatedAt));
+  return { products, updatedAt };
 }
 
 export async function pushFactoryProductToMiniSistema(
   prod: FactoryProduct
 ): Promise<FactoryProduct | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-
   try {
     const bareId = prod.id.replace(/^fprod-/, "");
     const isSem = prod.rubro === "Semillas";
@@ -257,16 +366,10 @@ export async function pushFactoryProductToMiniSistema(
               : "",
     };
 
-    const res = await fetch(`${MINISISTEMA_BASE_URL}/api/campo-directo`, {
+    const json = await msFetchJson<any>(`/api/campo-directo`, {
       method: "POST",
-      cache: "no-store",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "save_producto", producto: payload }),
-      signal: controller.signal,
+      body: { action: "save_producto", producto: payload },
     });
-
-    if (!res.ok) return null;
-    const json = await res.json();
     if (json?.success && json?.producto) {
       return mapMiniSistemaToFactoryProduct(json.producto);
     }
@@ -274,30 +377,302 @@ export async function pushFactoryProductToMiniSistema(
   } catch (err) {
     console.warn("[minisistemaSync] Error sincronizando producto hacia MiniSistema:", err);
     return null;
-  } finally {
-    clearTimeout(timer);
   }
 }
 
 export async function deleteFactoryProductInMiniSistema(id: string): Promise<boolean> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-
   try {
     const bareId = id.replace(/^fprod-/, "");
-    const res = await fetch(`${MINISISTEMA_BASE_URL}/api/campo-directo`, {
+    const json = await msFetchJson<any>(`/api/campo-directo`, {
       method: "POST",
-      cache: "no-store",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "delete_producto", id: bareId }),
-      signal: controller.signal,
+      body: { action: "delete_producto", id: bareId },
     });
-    const json = await res.json().catch(() => null);
-    return Boolean(res.ok && json?.success);
+    return Boolean(json?.success);
   } catch (err) {
     console.warn("[minisistemaSync] Error eliminando producto en MiniSistema:", err);
     return false;
-  } finally {
-    clearTimeout(timer);
   }
+}
+
+/* ============================================================================
+   2. PRODUCTORES / CLIENTES Y ESTABLECIMIENTOS (PERSISTIDOS EN SUPABASE)
+   ============================================================================ */
+export function mapMiniSistemaProductorToAdminClient(p: MiniSistemaProductor): AdminClient {
+  const ivaRaw = String(p.condicionIva || "Responsable Inscripto");
+  const condicionIva: AdminClient["condicionIva"] =
+    ivaRaw === "Monotributo" || ivaRaw === "Exento" || ivaRaw === "Consumidor Final"
+      ? ivaRaw
+      : "Responsable Inscripto";
+
+  return {
+    id: p.id,
+    usuario: p.usuario || (p.email ? p.email.split("@")[0] : p.cuit),
+    razonSocial: p.razonSocial || `${p.apellidos || ""} ${p.nombres || ""}`.trim() || "PRODUCTOR",
+    apellidos: p.apellidos || "",
+    nombres: p.nombres || "",
+    cuit: p.cuit || "",
+    condicionIva,
+    email: p.email || "",
+    telefono: p.telefono || p.whatsapp || "",
+    whatsapp: p.whatsapp || p.telefono || "",
+    provincia: p.provincia || "",
+    localidad: p.localidad || "",
+    codigoPostal: p.codigoPostal || "",
+    direccion: p.direccion || p.establecimientos?.[0]?.nombre || "",
+    actividadPrincipal: p.actividadPrincipal || "PRODUCCIÓN AGROPECUARIA",
+    estado: p.estado === "INACTIVO" ? "INACTIVO" : "ACTIVO",
+    fechaAlta: formatDateAr(p.createdAt),
+    notasInternas: p.observaciones || "",
+  };
+}
+
+export function extractAdminEstablishmentsFromProductores(
+  productores: MiniSistemaProductor[]
+): AdminEstablishment[] {
+  const out: AdminEstablishment[] = [];
+  for (const p of productores) {
+    for (const est of p.establecimientos || []) {
+      const actRaw = String(est.actividad || "Agrícola");
+      const actividad: AdminEstablishment["actividad"] =
+        actRaw === "Ganadero" || actRaw === "Mixto" || actRaw === "Servicios Agropecuarios"
+          ? actRaw
+          : "Agrícola";
+      out.push({
+        id: est.id,
+        clienteId: p.id,
+        clienteNombre: p.razonSocial,
+        clienteCuit: p.cuit,
+        nombre: est.nombre,
+        provincia: est.provincia || p.provincia || "",
+        localidad: est.localidad || p.localidad || "",
+        hectareas: Number(est.hectareas) || 0,
+        actividad,
+        referenciaAcceso: est.referenciaAcceso || "",
+        coordenadasGps: est.coordenadas || "",
+        linkMaps: est.linkMaps || "",
+        tipoDescarga: est.tipoDescarga || "Tranquera de campo",
+        esPrincipal: est.esPrincipal ?? false,
+      });
+    }
+  }
+  return out;
+}
+
+export async function fetchProductoresFromMiniSistema(): Promise<MiniSistemaProductor[]> {
+  const json = await msFetchJson<any>(`/api/campo-directo?action=productores&_t=${Date.now()}`);
+  if (Array.isArray(json?.productores)) return json.productores;
+  if (Array.isArray(json?.data?.productores)) return json.data.productores;
+  return [];
+}
+
+export async function findProductorInMiniSistema(
+  identifier: string
+): Promise<MiniSistemaProductor | null> {
+  try {
+    const json = await msFetchJson<any>(`/api/campo-directo`, {
+      method: "POST",
+      body: { action: "find_productor", identifier },
+    });
+    if (json?.success && json?.productor) {
+      return json.productor as MiniSistemaProductor;
+    }
+    return null;
+  } catch (err) {
+    console.warn("[minisistemaSync] Error buscando productor:", err);
+    return null;
+  }
+}
+
+export async function saveProductorToMiniSistema(
+  productor: Partial<MiniSistemaProductor>,
+  options?: { replaceEstablecimientos?: boolean }
+): Promise<MiniSistemaProductor | null> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: {
+      action: "save_productor",
+      productor,
+      replaceEstablecimientos: Boolean(options?.replaceEstablecimientos),
+    },
+  });
+  if (json?.success && json?.productor) {
+    return json.productor as MiniSistemaProductor;
+  }
+  if (json?.success && Array.isArray(json?.productores) && json.productores.length > 0) {
+    return json.productores[0] as MiniSistemaProductor;
+  }
+  return null;
+}
+
+export async function deleteProductorInMiniSistema(id: string): Promise<boolean> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "delete_productor", id },
+  });
+  return Boolean(json?.success);
+}
+
+/* ============================================================================
+   3. COTIZACIONES (BIDIRECCIONAL ENTRE CAMPODIRECTO.AR Y MINISISTEMA)
+   ============================================================================ */
+function mapEstadoMsToWeb(estado: string): AdminQuotationReceived["estado"] {
+  const s = String(estado || "").toUpperCase();
+  if (s === "EN_COTIZACION") return "EN EVALUACIÓN";
+  if (s === "APROBADA") return "COTIZADA";
+  if (s === "FACTURADA") return "CERRADA";
+  if (s === "RECHAZADA") return "DESESTIMADA";
+  return "NUEVA";
+}
+
+export function mapEstadoWebToMs(
+  estado: string
+): MiniSistemaCotizacion["estado"] {
+  const s = String(estado || "").toUpperCase();
+  if (s === "EN EVALUACIÓN" || s === "EN_COTIZACION") return "EN_COTIZACION";
+  if (s === "COTIZADA" || s === "APROBADA") return "APROBADA";
+  if (s === "CERRADA" || s === "FACTURADA") return "FACTURADA";
+  if (s === "DESESTIMADA" || s === "RECHAZADA") return "RECHAZADA";
+  return "PENDIENTE";
+}
+
+export function mapMiniSistemaCotizacionToWeb(c: MiniSistemaCotizacion): AdminQuotationReceived {
+  return {
+    id: c.id,
+    numero: c.numero,
+    fecha: c.fecha,
+    clienteNombre: c.razonSocial || c.productorNombre || "Productor",
+    clienteCuit: c.cuit || "",
+    clienteTelefono: c.productorWhatsapp || "",
+    clienteEmail: c.productorEmail || "",
+    operacion: c.operacion === "VENTA" ? "VENTA" : "COMPRA",
+    estado: mapEstadoMsToWeb(c.estado),
+    establecimientoDestino: c.establecimientoNombre || "",
+    localidad: c.establecimientoLocalidad || "",
+    coordenadasGps: c.coordenadasGps || undefined,
+    linkMaps: c.linkMaps || undefined,
+    referenciaAcceso: c.referenciaAcceso || undefined,
+    tipoDescarga: c.tipoDescarga || undefined,
+    formaPagoSolicitada: c.formaPago || "A convenir",
+    items: (c.items || []).map((it, idx) => ({
+      id: it.productoId || `item-${idx}`,
+      tipo: it.tipo || "insumo",
+      nombre: it.nombre,
+      categoriaOVariedad: it.categoria || "",
+      empresa: it.empresa || "",
+      cantidad: Number(it.cantidad) || 0,
+      unidad: it.unidad || "un",
+      detalle: it.detalle || it.dosis || "",
+    })),
+    observaciones: c.observaciones || undefined,
+  };
+}
+
+export async function fetchCotizacionesFromMiniSistema(): Promise<MiniSistemaCotizacion[]> {
+  const json = await msFetchJson<any>(`/api/campo-directo?action=cotizaciones&_t=${Date.now()}`);
+  if (Array.isArray(json?.cotizaciones)) return json.cotizaciones;
+  if (Array.isArray(json?.data?.cotizaciones)) return json.data.cotizaciones;
+  return [];
+}
+
+export async function saveCotizacionToMiniSistema(
+  cotizacion: Partial<MiniSistemaCotizacion>
+): Promise<MiniSistemaCotizacion | null> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "save_cotizacion", cotizacion },
+  });
+  if (json?.success && json?.cotizacion) {
+    return json.cotizacion as MiniSistemaCotizacion;
+  }
+  return null;
+}
+
+export async function updateCotizacionStatusInMiniSistema(
+  id: string,
+  estado: MiniSistemaCotizacion["estado"]
+): Promise<boolean> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "update_cotizacion_status", id, estado },
+  });
+  return Boolean(json?.success);
+}
+
+export async function deleteCotizacionInMiniSistema(id: string): Promise<boolean> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "delete_cotizacion", id },
+  });
+  return Boolean(json?.success);
+}
+
+/* ============================================================================
+   4. FÁBRICAS Y CRIADEROS (44 EMPRESAS + CREDENCIALES GESTIONABLES EN MINISISTEMA)
+   ============================================================================ */
+export function mapMiniSistemaEmpresaToFactoryAccount(e: MiniSistemaEmpresa): FactoryAccount {
+  return {
+    id: e.id,
+    empresa: e.nombre,
+    razonSocial: e.razonSocial || e.nombre,
+    cuit: e.cuit || "",
+    contactoComercial: e.contacto || "",
+    whatsapp: e.telefono || "",
+    email: e.email || "",
+    usuario: e.usuario || "",
+    claveActiva: e.claveActiva || "",
+    estado: e.activo === false ? "INACTIVO" : "ACTIVO",
+    fechaAlta: e.fechaAlta || "10/01/2026",
+    rubroPrincipal: e.rubroPrincipal === "Semillas" ? "Semillas" : "Insumos",
+    direccion: e.direccion || "",
+    localidad: e.localidad || "",
+    provincia: e.provincia || "",
+  };
+}
+
+export async function fetchFactoriesFromMiniSistema(): Promise<FactoryAccount[]> {
+  const json = await msFetchJson<any>(`/api/campo-directo?action=factories&_t=${Date.now()}`);
+  const raw: MiniSistemaEmpresa[] = Array.isArray(json?.empresas)
+    ? json.empresas
+    : Array.isArray(json?.data?.empresas)
+      ? json.data.empresas
+      : [];
+  return raw.map(mapMiniSistemaEmpresaToFactoryAccount);
+}
+
+export async function saveFactoryToMiniSistema(
+  f: Partial<FactoryAccount>
+): Promise<FactoryAccount | null> {
+  const payload: Partial<MiniSistemaEmpresa> = {
+    id: f.id,
+    nombre: f.empresa,
+    razonSocial: f.razonSocial || f.empresa,
+    rubroPrincipal: f.rubroPrincipal === "Semillas" ? "Semillas" : "Insumos",
+    cuit: f.cuit || "",
+    contacto: f.contactoComercial || "",
+    telefono: f.whatsapp || "",
+    email: f.email || "",
+    direccion: f.direccion || "",
+    localidad: f.localidad || "",
+    provincia: f.provincia || "",
+    usuario: f.usuario || "",
+    claveActiva: f.claveActiva || "",
+    fechaAlta: f.fechaAlta,
+    activo: f.estado !== "INACTIVO",
+  };
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "save_empresa", empresa: payload },
+  });
+  if (json?.success && json?.empresa) {
+    return mapMiniSistemaEmpresaToFactoryAccount(json.empresa);
+  }
+  return null;
+}
+
+export async function deleteFactoryInMiniSistema(id: string): Promise<boolean> {
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "delete_empresa", id },
+  });
+  return Boolean(json?.success);
 }

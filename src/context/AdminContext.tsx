@@ -424,6 +424,22 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
               }
             })
             .catch((err) => console.warn("Sync server factory products:", err));
+
+          // Sincronizar fábricas y credenciales gestionables en tiempo real con MiniSistema
+          fetch(`/api/panel/factories?_t=${Date.now()}`, { cache: "no-store" })
+            .then((r) => r.json())
+            .then((fabRes) => {
+              if (fabRes?.success && Array.isArray(fabRes.data) && fabRes.data.length > 0) {
+                const liveFactories: FactoryAccount[] = fabRes.data;
+                setFactories(liveFactories);
+                try {
+                  localStorage.setItem("cd_factory_accounts", JSON.stringify(liveFactories));
+                } catch (e) {
+                  console.error(e);
+                }
+              }
+            })
+            .catch((err) => console.warn("Sync server factories:", err));
         } catch (serverErr) {
           console.warn("Sincronización con API de panel:", serverErr);
         }
@@ -1117,12 +1133,25 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return next;
     });
 
+    fetch("/api/panel/factories", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newFactory),
+    }).catch((e) => console.warn("Error sincronizando fábrica a MiniSistema:", e));
+
     return newFactory;
   };
 
   const updateFactory = (id: string, updated: Partial<FactoryAccount>) => {
+    let mergedTarget: FactoryAccount | null = null;
     setFactories((prev) => {
-      const next = prev.map((f) => (f.id === id ? { ...f, ...updated } : f));
+      const next = prev.map((f) => {
+        if (f.id === id) {
+          mergedTarget = { ...f, ...updated };
+          return mergedTarget;
+        }
+        return f;
+      });
       try {
         localStorage.setItem("cd_factory_accounts", JSON.stringify(next));
       } catch (e) {
@@ -1130,6 +1159,13 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return next;
     });
+    if (mergedTarget) {
+      fetch("/api/panel/factories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(mergedTarget),
+      }).catch((e) => console.warn("Error actualizando fábrica en MiniSistema:", e));
+    }
   };
 
   const deleteFactory = (id: string) => {
@@ -1142,6 +1178,9 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return next;
     });
+    fetch(`/api/panel/factories?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }).catch((e) => console.warn("Error eliminando fábrica en MiniSistema:", e));
   };
 
   const exportFactoriesExcel = () => {

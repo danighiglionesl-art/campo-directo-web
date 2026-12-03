@@ -1,18 +1,30 @@
 import { NextResponse } from "next/server";
 import {
-  getEstablishments,
-  addEstablishment,
-} from "@/utils/serverDataStore";
+  extractAdminEstablishmentsFromProductores,
+  fetchProductoresFromMiniSistema,
+  saveProductorToMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_CACHE = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
 
 export async function GET() {
   try {
-    const list = getEstablishments();
-    return NextResponse.json({ success: true, data: list });
+    const productores = await fetchProductoresFromMiniSistema();
+    const list = extractAdminEstablishmentsFromProductores(productores);
+    return NextResponse.json(
+      { success: true, source: "minisistema", data: list },
+      { headers: NO_CACHE }
+    );
   } catch (error: any) {
     console.error("[api/panel/establishments GET] Error:", error);
     return NextResponse.json(
-      { error: "Error al obtener lista de establecimientos." },
-      { status: 500 }
+      { success: false, error: "Error al obtener establecimientos desde MiniSistema." },
+      { status: 502, headers: NO_CACHE }
     );
   }
 }
@@ -20,13 +32,41 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const created = addEstablishment(body);
-    return NextResponse.json({ success: true, data: created });
+    const estId = body.id || `est-${Date.now()}`;
+    const newEst = {
+      id: estId,
+      nombre: String(body.nombre || "ESTABLECIMIENTO").trim().toUpperCase(),
+      provincia: String(body.provincia || "").trim(),
+      localidad: String(body.localidad || "").trim(),
+      hectareas: Number(body.hectareas) || 0,
+      cultivoPrincipal: String(body.actividad || "Agrícola"),
+      actividad: String(body.actividad || "Agrícola"),
+      coordenadas: String(body.coordenadasGps || ""),
+      linkMaps: String(body.linkMaps || ""),
+      referenciaAcceso: String(body.referenciaAcceso || ""),
+      tipoDescarga: String(body.tipoDescarga || "Tranquera de campo"),
+      esPrincipal: Boolean(body.esPrincipal),
+    };
+
+    if (body.clienteId || body.clienteCuit || body.clienteEmail) {
+      await saveProductorToMiniSistema({
+        id: body.clienteId || "",
+        cuit: body.clienteCuit || "",
+        email: body.clienteEmail || "",
+        razonSocial: body.clienteNombre || "",
+        establecimientos: [newEst],
+      });
+    }
+
+    return NextResponse.json(
+      { success: true, data: { ...body, id: estId } },
+      { headers: NO_CACHE }
+    );
   } catch (error: any) {
     console.error("[api/panel/establishments POST] Error:", error);
     return NextResponse.json(
-      { error: "Error al registrar establecimiento." },
-      { status: 500 }
+      { success: false, error: "Error al registrar establecimiento." },
+      { status: 500, headers: NO_CACHE }
     );
   }
 }

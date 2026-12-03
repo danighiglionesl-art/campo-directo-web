@@ -3,6 +3,12 @@ import { QuoteItem, ClientRegistrationData } from "@/types/quotation";
 import { addQuotationReceived, addEstablishment } from "@/utils/serverDataStore";
 import { upsertUser } from "@/utils/serverAuthStore";
 import { sendEmail } from "@/utils/emailService";
+import {
+  saveCotizacionToMiniSistema,
+  saveProductorToMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
@@ -37,6 +43,7 @@ export async function POST(request: Request) {
     const formattedDate = `${now.getDate().toString().padStart(2, "0")}/${(now.getMonth() + 1)
       .toString()
       .padStart(2, "0")}/${now.getFullYear()}`;
+    const isoDate = now.toISOString().slice(0, 10);
 
     const clientName =
       client.razonSocial ||
@@ -45,7 +52,7 @@ export async function POST(request: Request) {
 
     const clientCuit = client.cuit || "Sin CUIT";
     const clientTel = `${client.whatsappCountryCode || ""} ${client.whatsappNumber || client.telefono || ""}`.trim();
-    const clientEmail = client.email || "";
+    const clientEmail = (client.email || "").trim().toLowerCase();
 
     const selectedPaymentMethod = formaPago || client.formaPago || "NO ESPECIFICADA";
 
@@ -59,7 +66,7 @@ export async function POST(request: Request) {
       primaryGps?.nombreLote ||
       "ESTABLECIMIENTO PRINCIPAL";
 
-    // 1. Guardar en el almacén de datos del servidor para el Panel Administrativo
+    // 1. Guardar en almacén local de respaldo
     const savedQuotation = addQuotationReceived({
       numero: code,
       fecha: formattedDate,
@@ -96,9 +103,63 @@ export async function POST(request: Request) {
       observaciones: generalObservations || client.observaciones || undefined,
     });
 
-    // 2. Si el cliente completó datos de usuario/cuenta, sincronizar con el gestor de autenticación
-    if (clientEmail || clientCuit !== "Sin CUIT") {
-      const generatedUsername = client.usuario || (clientEmail ? clientEmail.split("@")[0].toLowerCase() : `prod_${Date.now()}`);
+    // 2. Persistir cotización en MiniSistema (Supabase)
+    try {
+      await saveCotizacionToMiniSistema({
+        id: savedQuotation.id,
+        numero: code,
+        fecha: isoDate,
+        tipo: "RECIBIDA",
+        operacion: operation === "VENDER" ? "VENTA" : "COMPRA",
+        cuit: clientCuit,
+        razonSocial: clientName.toUpperCase(),
+        productorNombre: `${client.apellidos || ""} ${client.nombres || ""}`.trim() || clientName,
+        productorEmail: clientEmail,
+        productorWhatsapp: clientTel,
+        establecimientoNombre: targetEst,
+        establecimientoLocalidad: [client.localidad, client.provincia].filter(Boolean).join(", "),
+        coordenadasGps: primaryGps?.coordenadasGps || undefined,
+        linkMaps: primaryGps?.linkMaps || undefined,
+        referenciaAcceso: primaryGps?.referenciaAcceso || undefined,
+        tipoDescarga: primaryGps?.tipoDescarga || undefined,
+        items: items.map((it, idx) => ({
+          productoId: it.id || `item-${idx}`,
+          nombre: it.title,
+          categoria: it.subtitle || it.type,
+          empresa: it.badge || "",
+          tipo:
+            it.type === "INSUMOS"
+              ? "insumo"
+              : it.type === "SEMILLAS"
+              ? "semilla"
+              : "grano",
+          dosis: it.details || "-",
+          cantidad:
+            typeof it.quantity === "number"
+              ? it.quantity
+              : parseFloat(String(it.quantity)) || 1,
+          unidad: it.unit || "un",
+          precioUnitarioUsd: 0,
+          subtotalUsd: 0,
+          detalle: it.details || "",
+        })),
+        totalUsd: 0,
+        formaPago: selectedPaymentMethod,
+        plazoDias: 30,
+        estado: "PENDIENTE",
+        observaciones: generalObservations || client.observaciones || "",
+      });
+    } catch (syncErr) {
+      console.error("[api/cotizacion] Error sincronizando cotización con MiniSistema:", syncErr);
+    }
+
+    // 3. Persistir / actualizar productor y punto de entrega en MiniSistema (Supabase)
+    const cleanCuitDigits = String(clientCuit || "").replace(/\D/g, "");
+    if (clientEmail || cleanCuitDigits.length === 11) {
+      const generatedUsername =
+        client.usuario ||
+        (clientEmail ? clientEmail.split("@")[0].toLowerCase() : `prod_${cleanCuitDigits.slice(2, 10)}`);
+
       upsertUser({
         id: `cli-${Date.now()}`,
         usuario: generatedUsername,
@@ -112,9 +173,50 @@ export async function POST(request: Request) {
         authProvider: "local",
         passwordHash: client.password || undefined,
       });
+
+      const estPayload = primaryGps
+        ? [
+            {
+              id: `est-${Date.now()}`,
+              nombre: (primaryGps.nombreLote || targetEst).toUpperCase(),
+              provincia: (client.provincia || "CÓRDOBA").toUpperCase(),
+              localidad: (client.localidad || "").toUpperCase(),
+              hectareas: 300,
+              cultivoPrincipal: "Agrícola",
+              actividad: "Agrícola",
+              coordenadas: primaryGps.coordenadasGps || "",
+              linkMaps: primaryGps.linkMaps || "",
+              referenciaAcceso: primaryGps.referenciaAcceso || "",
+              tipoDescarga: primaryGps.tipoDescarga || "TRANQUERA DE CAMPO",
+              esPrincipal: primaryGps.esPrincipal ?? true,
+            },
+          ]
+        : [];
+
+      try {
+        await saveProductorToMiniSistema({
+          usuario: generatedUsername,
+          passwordHash: client.password || undefined,
+          cuit: clientCuit,
+          razonSocial: clientName.toUpperCase(),
+          apellidos: (client.apellidos || "").toUpperCase(),
+          nombres: (client.nombres || "").toUpperCase(),
+          dni: client.dni || "",
+          email: clientEmail,
+          telefono: clientTel,
+          whatsapp: clientTel,
+          provincia: (client.provincia || "").toUpperCase(),
+          localidad: (client.localidad || "").toUpperCase(),
+          codigoPostal: client.codigoPostal || "",
+          validadoAfip: cleanCuitDigits.length === 11,
+          observaciones: client.observaciones || "",
+          establecimientos: estPayload,
+        });
+      } catch (prodSyncErr) {
+        console.error("[api/cotizacion] Error sincronizando productor con MiniSistema:", prodSyncErr);
+      }
     }
 
-    // 3. Si hay punto de entrega satelital registrado, guardarlo en la sección de Establecimientos del Panel
     if (primaryGps) {
       addEstablishment({
         clienteNombre: clientName,
@@ -132,11 +234,11 @@ export async function POST(request: Request) {
       });
     }
 
-    // 4. Registro y despacho de correo al productor si tiene email
+    // 4. Despacho de correo de confirmación al productor si tiene email
     if (clientEmail && clientEmail.includes("@")) {
       const itemsListHtml = items
         .map(
-          (it, idx) =>
+          (it) =>
             `<li style="margin-bottom: 6px;"><strong>${it.title}</strong> (${it.badge}) - Cantidad: ${it.quantity} ${it.unit}</li>`
         )
         .join("");

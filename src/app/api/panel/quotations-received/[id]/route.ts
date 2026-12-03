@@ -1,27 +1,30 @@
 import { NextResponse } from "next/server";
 import {
-  updateQuotationReceivedStatus,
-  deleteQuotationReceived,
-} from "@/utils/serverDataStore";
+  deleteCotizacionInMiniSistema,
+  mapEstadoWebToMs,
+  updateCotizacionStatusInMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
-    const { id } = params;
+    const { id } = await Promise.resolve(params);
     const body = await request.json();
-    const { estado, fechaRespuesta } = body;
+    const { estado } = body;
 
-    const updated = updateQuotationReceivedStatus(id, estado, fechaRespuesta);
-    if (!updated) {
+    const ok = await updateCotizacionStatusInMiniSistema(id, mapEstadoWebToMs(estado));
+    if (!ok) {
       return NextResponse.json(
-        { error: "Cotización no encontrada." },
+        { error: "Cotización no encontrada en MiniSistema." },
         { status: 404 }
       );
     }
 
-    return NextResponse.json({ success: true, data: updated });
+    return NextResponse.json({ success: true, data: { id, estado } });
   } catch (error: any) {
     console.error("[api/panel/quotations-received/[id] PATCH] Error:", error);
     return NextResponse.json(
@@ -33,11 +36,11 @@ export async function PATCH(
 
 export async function DELETE(
   _request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
-    const { id } = params;
-    const deleted = deleteQuotationReceived(id);
+    const { id } = await Promise.resolve(params);
+    const deleted = await deleteCotizacionInMiniSistema(id);
     if (!deleted) {
       return NextResponse.json(
         { error: "Cotización no encontrada o ya eliminada." },

@@ -223,13 +223,44 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         razonSocial: data.user.razonSocial || cleanId.toUpperCase(),
         apellidos: data.user.apellidos || "PRODUCTOR",
         nombres: data.user.nombres || "AGROPECUARIO",
+        fechaNacimiento: data.user.fechaNacimiento || "",
+        dni: data.user.dni || "",
         cuit: data.user.cuit || "20-00000000-0",
+        condicionIva: data.user.condicionIva || "Responsable Inscripto",
         email: data.user.email || (cleanId.includes("@") ? cleanId : defaultClientProfile.email),
         telefono: data.user.telefono || "",
         whatsapp: data.user.whatsapp || "",
+        provincia: data.user.provincia || "BUENOS AIRES",
+        localidad: data.user.localidad || "",
+        codigoPostal: data.user.codigoPostal || "",
+        direccion: data.user.direccion || "",
+        horariosPreferidos: Array.isArray(data.user.horariosPreferidos) ? data.user.horariosPreferidos : [],
+        observaciones: data.user.observaciones || "",
+        authProvider: data.user.authProvider || "local",
       };
 
       setUser(profileToUse);
+      if (Array.isArray(data.user.establecimientos) && data.user.establecimientos.length > 0) {
+        const mappedEsts: Establishment[] = data.user.establecimientos.map((e: any) => ({
+          id: e.id || `est-${Date.now()}`,
+          nombre: e.nombre || "ESTABLECIMIENTO",
+          provincia: e.provincia || profileToUse.provincia || "",
+          localidad: e.localidad || profileToUse.localidad || "",
+          hectareas: Number(e.hectareas) || 0,
+          actividad: e.actividad || "Agrícola",
+          referenciaAcceso: e.referenciaAcceso || "",
+          coordenadasGps: e.coordenadas || "",
+          linkMaps: e.linkMaps || undefined,
+          tipoDescarga: e.tipoDescarga || "Tranquera de campo",
+          esPrincipal: Boolean(e.esPrincipal),
+        }));
+        setEstablishments(mappedEsts);
+        try {
+          localStorage.setItem("cd_client_establishments", JSON.stringify(mappedEsts));
+        } catch (e) {
+          console.error(e);
+        }
+      }
       try {
         localStorage.setItem("cd_client_user", JSON.stringify(profileToUse));
       } catch (e) {
@@ -237,21 +268,11 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
       return { success: true };
     } catch (e) {
-      console.warn("Fallo de red al autenticar con API, usando respaldo local:", e);
-      // Respaldo local de contingencia offline
-      const profileToUse: ClientProfile = {
-        ...defaultClientProfile,
-        usuario: cleanId.includes("@") ? cleanId.split("@")[0].toLowerCase() : cleanId.toLowerCase(),
-        email: cleanId.includes("@") ? cleanId.toLowerCase() : defaultClientProfile.email,
+      console.error("Error de red al autenticar:", e);
+      return {
+        success: false,
+        error: "No se pudo conectar con el servidor para validar tu cuenta. Verificá tu conexión e intentá nuevamente.",
       };
-
-      setUser(profileToUse);
-      try {
-        localStorage.setItem("cd_client_user", JSON.stringify(profileToUse));
-      } catch (err) {
-        console.error(err);
-      }
-      return { success: true };
     }
   };
 
@@ -395,6 +416,14 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       } catch (e) {
         console.error(e);
       }
+      // Sincronizar cambios de perfil con MiniSistema (Supabase)
+      if (next.cuit || next.email) {
+        fetch("/api/panel/clients", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(next),
+        }).catch((err) => console.warn("Sync profile to MiniSistema:", err));
+      }
       return next;
     });
   };
@@ -427,6 +456,19 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       }
       return next;
     });
+    if (user) {
+      fetch("/api/panel/establishments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...newEst,
+          clienteId: user.id,
+          clienteCuit: user.cuit,
+          clienteEmail: user.email,
+          clienteNombre: user.razonSocial,
+        }),
+      }).catch((err) => console.warn("Sync establishment to MiniSistema:", err));
+    }
   };
 
   const updateEstablishment = (id: string, est: Partial<Establishment>) => {

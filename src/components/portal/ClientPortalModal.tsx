@@ -239,7 +239,30 @@ const ClientPortalModalContent: React.FC = () => {
       const googleUser = await triggerGoogleAuth();
       const loginRes = loginWithGoogle(googleUser);
 
-      const existingUser = loginRes.user;
+      // Consultar si el usuario Google ya está registrado en la base central de MiniSistema
+      let existingUser = loginRes.user;
+      try {
+        const lookupRes = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            identifier: googleUser.email,
+            authProvider: "google",
+          }),
+        });
+        const lookupJson = await lookupRes.json().catch(() => null);
+        if (lookupRes.ok && lookupJson?.found && lookupJson?.user) {
+          existingUser = {
+            ...existingUser,
+            ...lookupJson.user,
+            authProvider: "google" as const,
+          };
+          registerClient(existingUser);
+        }
+      } catch (lookupErr) {
+        console.warn("Google lookup in MiniSistema:", lookupErr);
+      }
+
       const cleanCuit = (existingUser?.cuit || "").replace(/\D/g, "");
       const isComplete =
         cleanCuit.length === 11 &&

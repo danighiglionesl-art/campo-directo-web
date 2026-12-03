@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
-import { findUserByIdentifier, upsertUser } from "@/utils/serverAuthStore";
+import { upsertUser } from "@/utils/serverAuthStore";
 import { addClient, addEstablishment } from "@/utils/serverDataStore";
+import { saveProductorToMiniSistema } from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
@@ -23,6 +26,7 @@ export async function POST(request: Request) {
       password,
       horariosPreferidos,
       observaciones,
+      condicionIva,
     } = body as {
       cuit?: string;
       razonSocial?: string;
@@ -41,6 +45,7 @@ export async function POST(request: Request) {
       password?: string;
       horariosPreferidos?: string[];
       observaciones?: string;
+      condicionIva?: string;
     };
 
     const cleanCuit = String(cuit || "").replace(/\D/g, "");
@@ -79,65 +84,120 @@ export async function POST(request: Request) {
       `productor_${cleanCuit.slice(2, 10)}`
     ).toLowerCase();
 
-    // 1. Guardar en store de autenticación
-    const clientId = `cli-${Date.now()}`;
-    const serverUser = upsertUser({
-      id: clientId,
+    const cleanApellidos = (apellidos || fullName.split(" ")[0] || "PRODUCTOR").toUpperCase();
+    const cleanNombres = (
+      nombres ||
+      fullName.split(" ").slice(1).join(" ") ||
+      "AGROPECUARIO"
+    ).toUpperCase();
+    const cleanProvincia = provincia?.trim().toUpperCase() || "BUENOS AIRES";
+    const cleanLocalidad = localidad?.trim().toUpperCase() || "CENTRO";
+    const cleanWhatsapp = (whatsapp || telefono || "").trim();
+    const cleanCampo = campoNombre?.trim().toUpperCase() || "";
+
+    const establecimientos = cleanCampo
+      ? [
+          {
+            id: `est-${Date.now()}`,
+            nombre: cleanCampo,
+            provincia: cleanProvincia,
+            localidad: cleanLocalidad,
+            hectareas: 300,
+            cultivoPrincipal: "Agrícola",
+            actividad: "Agrícola",
+            referenciaAcceso: "Tranquera de campo / Acceso principal",
+            coordenadas: "",
+            tipoDescarga: "Tranquera de campo / Silobolsa",
+            esPrincipal: true,
+          },
+        ]
+      : [];
+
+    // 1. Persistir de forma definitiva en MiniSistema (Supabase)
+    const persisted = await saveProductorToMiniSistema({
       usuario: cleanUser,
-      razonSocial: fullName,
-      apellidos: (apellidos || fullName.split(" ")[0] || "PRODUCTOR").toUpperCase(),
-      nombres: (
-        nombres ||
-        fullName.split(" ").slice(1).join(" ") ||
-        "AGROPECUARIO"
-      ).toUpperCase(),
-      fechaNacimiento,
-      dni,
-      cuit: cuit || cleanCuit,
-      email: cleanEmail,
-      telefono: telefono || whatsapp || "",
-      whatsapp: whatsapp || telefono || "",
-      provincia: provincia?.trim().toUpperCase() || "BUENOS AIRES",
-      localidad: localidad?.trim().toUpperCase() || "CENTRO",
-      codigoPostal: codigoPostal?.trim(),
-      horariosPreferidos: horariosPreferidos || [],
-      observaciones: observaciones?.trim(),
+      passwordHash: isGoogleAuth ? "GOOGLE_SSO_AUTH" : password,
       authProvider: isGoogleAuth ? "google" : "local",
-      passwordHash: password || "GOOGLE_SSO_AUTH",
+      cuit: cuit?.trim() || cleanCuit,
+      razonSocial: fullName,
+      apellidos: cleanApellidos,
+      nombres: cleanNombres,
+      fechaNacimiento: fechaNacimiento?.trim() || "",
+      dni: dni?.trim() || "",
+      condicionIva: condicionIva || "Responsable Inscripto",
+      email: cleanEmail,
+      telefono: (telefono || cleanWhatsapp).trim(),
+      whatsapp: cleanWhatsapp,
+      provincia: cleanProvincia,
+      localidad: cleanLocalidad,
+      codigoPostal: codigoPostal?.trim() || "",
+      direccion: cleanCampo || "TRANQUERA PRINCIPAL",
+      actividadPrincipal:
+        cleanCuit.startsWith("30") || cleanCuit.startsWith("33")
+          ? "EMPRESA AGROPECUARIA"
+          : "PRODUCCIÓN AGROPECUARIA",
+      horariosPreferidos: horariosPreferidos || [],
+      observaciones: observaciones?.trim() || "",
+      validadoAfip: cleanCuit.length === 11,
+      estado: "ACTIVO",
+      establecimientos,
     });
 
-    // 2. Guardar en almacén de datos del panel administrativo
-    const registeredClient = addClient({
-      usuario: cleanUser,
-      razonSocial: fullName,
-      apellidos: (apellidos || fullName.split(" ")[0] || "PRODUCTOR").toUpperCase(),
-      nombres: (
-        nombres ||
-        fullName.split(" ").slice(1).join(" ") ||
-        "AGROPECUARIO"
-      ).toUpperCase(),
-      cuit: cuit || cleanCuit,
+    if (!persisted) {
+      return NextResponse.json(
+        { error: "No se pudo guardar el registro en la base central de MiniSistema. Intentá nuevamente." },
+        { status: 502 }
+      );
+    }
+
+    // 2. Espejo en memoria local para respaldo de la misma instancia
+    upsertUser({
+      id: persisted.id,
+      usuario: persisted.usuario || cleanUser,
+      razonSocial: persisted.razonSocial,
+      apellidos: persisted.apellidos,
+      nombres: persisted.nombres,
+      fechaNacimiento: persisted.fechaNacimiento,
+      dni: persisted.dni,
+      cuit: persisted.cuit,
+      email: persisted.email,
+      telefono: persisted.telefono || "",
+      whatsapp: persisted.whatsapp || "",
+      provincia: persisted.provincia,
+      localidad: persisted.localidad,
+      codigoPostal: persisted.codigoPostal,
+      horariosPreferidos: persisted.horariosPreferidos || [],
+      observaciones: persisted.observaciones,
+      authProvider: persisted.authProvider || (isGoogleAuth ? "google" : "local"),
+      passwordHash: persisted.passwordHash || (isGoogleAuth ? "GOOGLE_SSO_AUTH" : password),
+    });
+
+    addClient({
+      usuario: persisted.usuario || cleanUser,
+      razonSocial: persisted.razonSocial,
+      apellidos: persisted.apellidos,
+      nombres: persisted.nombres,
+      cuit: persisted.cuit,
       condicionIva: "Responsable Inscripto",
-      email: cleanEmail,
-      telefono: telefono || whatsapp || "",
-      whatsapp: whatsapp || telefono || "",
-      provincia: provincia?.trim().toUpperCase() || "BUENOS AIRES",
-      localidad: localidad?.trim().toUpperCase() || "CENTRO",
-      codigoPostal: codigoPostal?.trim(),
-      direccion: campoNombre?.trim().toUpperCase() || "TRANQUERA PRINCIPAL",
-      actividadPrincipal: cleanCuit.startsWith("30") || cleanCuit.startsWith("33") ? "EMPRESA AGROPECUARIA" : "PRODUCCIÓN AGROPECUARIA",
+      email: persisted.email,
+      telefono: persisted.telefono || "",
+      whatsapp: persisted.whatsapp || "",
+      provincia: persisted.provincia,
+      localidad: persisted.localidad,
+      codigoPostal: persisted.codigoPostal,
+      direccion: persisted.direccion || "TRANQUERA PRINCIPAL",
+      actividadPrincipal: persisted.actividadPrincipal || "PRODUCCIÓN AGROPECUARIA",
       estado: "ACTIVO",
     });
 
-    // 3. Si ingresó nombre de campo / establecimiento, registrarlo
-    if (campoNombre && campoNombre.trim()) {
+    if (cleanCampo) {
       addEstablishment({
-        clienteId: registeredClient.id,
-        clienteNombre: fullName,
-        clienteCuit: cuit || cleanCuit,
-        nombre: campoNombre.trim().toUpperCase(),
-        provincia: provincia?.trim().toUpperCase() || "BUENOS AIRES",
-        localidad: localidad?.trim().toUpperCase() || "ZONA RURAL",
+        clienteId: persisted.id,
+        clienteNombre: persisted.razonSocial,
+        clienteCuit: persisted.cuit,
+        nombre: cleanCampo,
+        provincia: cleanProvincia,
+        localidad: cleanLocalidad,
         hectareas: 300,
         actividad: "Agrícola",
         referenciaAcceso: "Tranquera de campo / Acceso principal",
@@ -149,25 +209,27 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
+      syncedToMiniSistema: true,
       user: {
-        id: registeredClient.id,
-        usuario: serverUser.usuario,
-        razonSocial: serverUser.razonSocial,
-        apellidos: serverUser.apellidos,
-        nombres: serverUser.nombres,
-        fechaNacimiento: serverUser.fechaNacimiento,
-        dni: serverUser.dni,
-        cuit: serverUser.cuit,
-        email: serverUser.email,
-        telefono: serverUser.telefono,
-        whatsapp: serverUser.whatsapp,
-        provincia: registeredClient.provincia,
-        localidad: registeredClient.localidad,
-        codigoPostal: serverUser.codigoPostal,
-        horariosPreferidos: serverUser.horariosPreferidos,
-        observaciones: serverUser.observaciones,
+        id: persisted.id,
+        usuario: persisted.usuario || cleanUser,
+        razonSocial: persisted.razonSocial,
+        apellidos: persisted.apellidos,
+        nombres: persisted.nombres,
+        fechaNacimiento: persisted.fechaNacimiento || "",
+        dni: persisted.dni || "",
+        cuit: persisted.cuit,
+        email: persisted.email,
+        telefono: persisted.telefono || "",
+        whatsapp: persisted.whatsapp || "",
+        provincia: persisted.provincia,
+        localidad: persisted.localidad,
+        codigoPostal: persisted.codigoPostal || "",
+        horariosPreferidos: persisted.horariosPreferidos || [],
+        observaciones: persisted.observaciones || "",
+        establecimientos: persisted.establecimientos || [],
       },
-      message: "Cuenta creada exitosamente en Campo Directo.",
+      message: "Cuenta creada y sincronizada exitosamente en Campo Directo.",
     });
   } catch (error: any) {
     console.error("[api/auth/register] Error:", error);
