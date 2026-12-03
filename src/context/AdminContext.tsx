@@ -406,42 +406,21 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             }
           }
 
-          // Sincronizar catálogo y fotografías subidas por fábricas
-          fetch("/api/panel/factory-products")
+          // Sincronizar catálogo y fotografías en tiempo real con MiniSistema
+          fetch(`/api/panel/factory-products?_t=${Date.now()}`, { cache: "no-store" })
             .then((r) => r.json())
             .then((prodRes) => {
               if (prodRes?.success && Array.isArray(prodRes.data) && prodRes.data.length > 0) {
-                setFactoryProducts((prev) => {
-                  const updatedMap = new Map<string, FactoryProduct>();
-                  for (const p of prodRes.data) {
-                    updatedMap.set(p.id, p);
+                const liveList: FactoryProduct[] = prodRes.data;
+                setFactoryProducts(liveList);
+                try {
+                  localStorage.setItem("cd_factory_products", JSON.stringify(liveList));
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new Event("cd_factory_products_updated"));
                   }
-                  const initialMap = new Map(initialFactoryProducts.map((p) => [p.id, p]));
-                  const merged = prev.map((p) => {
-                    const fromServer = updatedMap.get(p.id);
-                    const def = initialMap.get(p.id);
-                    let finalImg = p.imagenUrl;
-                    if (fromServer && fromServer.imagenUrl) {
-                      finalImg = fromServer.imagenUrl;
-                    } else if ((!finalImg || finalImg.includes("unsplash.com")) && def?.imagenUrl) {
-                      finalImg = def.imagenUrl;
-                    }
-                    return {
-                      ...p,
-                      imagenUrl: finalImg,
-                      presentacion: fromServer?.presentacion || p.presentacion,
-                    };
-                  });
-                  try {
-                    localStorage.setItem("cd_factory_products", JSON.stringify(merged));
-                    if (typeof window !== "undefined") {
-                      window.dispatchEvent(new Event("cd_factory_products_updated"));
-                    }
-                  } catch (e) {
-                    console.error(e);
-                  }
-                  return merged;
-                });
+                } catch (e) {
+                  console.error(e);
+                }
               }
             })
             .catch((err) => console.warn("Sync server factory products:", err));
@@ -1262,6 +1241,10 @@ export const AdminProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       return next;
     });
+
+    fetch(`/api/panel/factory-products/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }).catch((e) => console.warn("Error eliminando producto en servidor:", e));
   };
 
   // 3. SECCIÓN: COTIZACIONES INTERMEDIADAS & GESTIÓN CON LUGAR DE ENTREGA

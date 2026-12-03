@@ -72,8 +72,12 @@ export const ProductsSection: React.FC = () => {
     loadProducts();
 
     // Escuchar cambios de storage entre pestañas o actualizaciones del panel
+    window.addEventListener("cd_factory_products_updated", loadProducts);
     window.addEventListener("storage", loadProducts);
-    return () => window.removeEventListener("storage", loadProducts);
+    return () => {
+      window.removeEventListener("cd_factory_products_updated", loadProducts);
+      window.removeEventListener("storage", loadProducts);
+    };
   }, []);
 
   // Lista dinámica de categorías basadas en productos activos

@@ -1,19 +1,41 @@
 import { NextResponse } from "next/server";
 import {
-  getFactoryProducts,
   updateFactoryProductServer,
   addFactoryProductServer,
 } from "@/utils/serverDataStore";
+import {
+  fetchLiveFactoryProductsFromMiniSistema,
+  pushFactoryProductToMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
 
 export async function GET() {
   try {
-    const list = getFactoryProducts();
-    return NextResponse.json({ success: true, data: list });
-  } catch (error: any) {
-    console.error("[api/panel/factory-products GET] Error:", error);
+    const { products, updatedAt } = await fetchLiveFactoryProductsFromMiniSistema();
     return NextResponse.json(
-      { error: "Error al obtener productos de fábrica." },
-      { status: 500 }
+      {
+        success: true,
+        source: "minisistema",
+        updatedAt,
+        data: products,
+      },
+      { headers: NO_CACHE_HEADERS }
+    );
+  } catch (error: any) {
+    console.error("[api/panel/factory-products GET] Error sincronizando con MiniSistema:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: "No se pudo sincronizar el catálogo en tiempo real con MiniSistema.",
+        details: error?.message || "Error de conexión",
+      },
+      { status: 502, headers: NO_CACHE_HEADERS }
     );
   }
 }
@@ -23,15 +45,23 @@ export async function POST(request: Request) {
     const body = await request.json();
     if (body.id && body.isUpdate) {
       const updated = updateFactoryProductServer(body.id, body.data);
-      return NextResponse.json({ success: true, data: updated });
+      const synced = updated ? await pushFactoryProductToMiniSistema(updated) : null;
+      return NextResponse.json(
+        { success: true, data: synced || updated },
+        { headers: NO_CACHE_HEADERS }
+      );
     }
     const created = addFactoryProductServer(body);
-    return NextResponse.json({ success: true, data: created });
+    const synced = await pushFactoryProductToMiniSistema(created);
+    return NextResponse.json(
+      { success: true, data: synced || created },
+      { headers: NO_CACHE_HEADERS }
+    );
   } catch (error: any) {
     console.error("[api/panel/factory-products POST] Error:", error);
     return NextResponse.json(
       { error: "Error al guardar producto de fábrica." },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }

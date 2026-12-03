@@ -216,31 +216,51 @@ export const QuotationSection: React.FC = () => {
 
     syncFromFactoryStorage();
 
-    // Sincronización continua con la API de Fábricas para fotos subidas desde el panel
-    fetch("/api/panel/factory-products")
-      .then((r) => r.json())
-      .then((res) => {
-        if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
-          try {
-            localStorage.setItem("cd_factory_products", JSON.stringify(res.data));
-          } catch (e) {
-            console.error(e);
+    let isMounted = true;
+    let lastServerSyncAt = 0;
+
+    // Sincronización en tiempo real con MiniSistema (/api/panel/factory-products)
+    const fetchLiveCatalog = (force = false) => {
+      const now = Date.now();
+      if (!force && now - lastServerSyncAt < 3000) return;
+      lastServerSyncAt = now;
+
+      fetch(`/api/panel/factory-products?_t=${now}`, { cache: "no-store" })
+        .then((r) => r.json())
+        .then((res) => {
+          if (!isMounted) return;
+          if (res?.success && Array.isArray(res.data) && res.data.length > 0) {
+            try {
+              localStorage.setItem("cd_factory_products", JSON.stringify(res.data));
+            } catch (e) {
+              console.error(e);
+            }
+            syncFromFactoryStorage(res.data);
           }
-          syncFromFactoryStorage(res.data);
-        }
-      })
-      .catch((err) => console.warn("Sync server factory products:", err));
+        })
+        .catch((err) => console.warn("Sync server factory products:", err));
+    };
+
+    fetchLiveCatalog(true);
 
     const handleStorageChange = () => syncFromFactoryStorage();
+    const handleFocusOrVisible = () => {
+      if (typeof document === "undefined" || document.visibilityState === "visible") {
+        fetchLiveCatalog(false);
+      }
+    };
 
     window.addEventListener("cd_factory_products_updated", handleStorageChange);
     window.addEventListener("storage", handleStorageChange);
-    window.addEventListener("focus", handleStorageChange);
+    window.addEventListener("focus", handleFocusOrVisible);
+    document.addEventListener("visibilitychange", handleFocusOrVisible);
 
     return () => {
+      isMounted = false;
       window.removeEventListener("cd_factory_products_updated", handleStorageChange);
       window.removeEventListener("storage", handleStorageChange);
-      window.removeEventListener("focus", handleStorageChange);
+      window.removeEventListener("focus", handleFocusOrVisible);
+      document.removeEventListener("visibilitychange", handleFocusOrVisible);
     };
   }, []);
 
@@ -2014,6 +2034,7 @@ export const QuotationSection: React.FC = () => {
                               <img
                                 src={item.imagenUrl}
                                 alt={item.producto}
+                                referrerPolicy="no-referrer"
                                 className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                                 loading="lazy"
                               />
@@ -2118,6 +2139,7 @@ export const QuotationSection: React.FC = () => {
                               <img
                                 src={item.imagenUrl}
                                 alt={item.variedad}
+                                referrerPolicy="no-referrer"
                                 className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                                 loading="lazy"
                               />
