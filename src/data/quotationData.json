@@ -7,7 +7,7 @@
       "principioActivo": "IMAZAMOX + IMAZAPIR",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/arsonex.svg"
+      "imagenUrl": "/images/products/adama-arsonex.png"
     },
     {
       "id": "ins-2",
@@ -16,7 +16,7 @@
       "principioActivo": "ATRAZINA 90%",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/atranex-90-wg.svg"
+      "imagenUrl": "/images/products/adama-atranex-90-wg.png"
     },
     {
       "id": "ins-3",
@@ -25,7 +25,7 @@
       "principioActivo": "DICAMBA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "BARBECHO, SOJA",
-      "imagenUrl": "/images/products/bender.svg"
+      "imagenUrl": "/images/products/adama-bender.png"
     },
     {
       "id": "ins-4",
@@ -34,7 +34,7 @@
       "principioActivo": "BROMOXINIL",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/bromotril.svg"
+      "imagenUrl": "/images/products/adama-bromotril.png"
     },
     {
       "id": "ins-5",
@@ -43,7 +43,7 @@
       "principioActivo": "GLUFOSINATO DE AMONIO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "BARBECHO",
-      "imagenUrl": "/images/products/burner-40.svg"
+      "imagenUrl": "/images/products/adama-burner-40.png"
     },
     {
       "id": "ins-6",
@@ -52,7 +52,7 @@
       "principioActivo": "PENDIMETALINA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA, MANÍ, MAÍZ",
-      "imagenUrl": "/images/products/clin-33-ce.svg"
+      "imagenUrl": "/images/products/adama-clin-33-ce.png"
     },
     {
       "id": "ins-7",
@@ -61,7 +61,7 @@
       "principioActivo": "CLOPIRALID",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/adama-clopix.svg"
+      "imagenUrl": "/images/products/adama-clopix.png"
     },
     {
       "id": "ins-8",
@@ -70,7 +70,7 @@
       "principioActivo": "DIFLUFENICAN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "TRIGO",
-      "imagenUrl": "/images/products/adama-diflanil.svg"
+      "imagenUrl": "/images/products/adama-diflanil.png"
     },
     {
       "id": "ins-9",
@@ -79,7 +79,7 @@
       "principioActivo": "OXIFLUORFEN 24%",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "FRUTALES, SOJA, FORESTALES",
-      "imagenUrl": "/images/products/adama-galigan.svg"
+      "imagenUrl": "/images/products/adama-galigan.png"
     },
     {
       "id": "ins-10",
@@ -88,7 +88,7 @@
       "principioActivo": "DIFLUFENICAN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "GIRASOL",
-      "imagenUrl": "/images/products/adama-legacy.svg"
+      "imagenUrl": "/images/products/adama-legacy.png"
     },
     {
       "id": "ins-11",
@@ -97,7 +97,7 @@
       "principioActivo": "IMAZAPIC + IMAZAPIR",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-mayoral.svg"
+      "imagenUrl": "/images/products/adama-mayoral.png"
     },
     {
       "id": "ins-12",
@@ -106,7 +106,7 @@
       "principioActivo": "BICICLOPIRONA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-mesoflex.svg"
+      "imagenUrl": "/images/products/adama-mesoflex.png"
     },
     {
       "id": "ins-13",
@@ -115,7 +115,7 @@
       "principioActivo": "OXADIAZON",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "HORTALIZAS",
-      "imagenUrl": "/images/products/adama-oxalis.svg"
+      "imagenUrl": "/images/products/adama-oxalis.png"
     },
     {
       "id": "ins-14",
@@ -124,7 +124,7 @@
       "principioActivo": "PREEMERGENTE INHIBIDOR VLCFA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "TRIGO, CEBADA, SOJA, MAÍZ",
-      "imagenUrl": "/images/products/adama-paramer.svg"
+      "imagenUrl": "/images/products/adama-paramer.png"
     },
     {
       "id": "ins-15",
@@ -133,7 +133,7 @@
       "principioActivo": "PINOXADEN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "TRIGO",
-      "imagenUrl": "/images/products/adama-pinxit.svg"
+      "imagenUrl": "/images/products/adama-pinxit.png"
     },
     {
       "id": "ins-16",
@@ -142,7 +142,7 @@
       "principioActivo": "GLIFOSATO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "BARBECHO, CONTROL TOTAL",
-      "imagenUrl": "/images/products/adama-polaris-acc.svg"
+      "imagenUrl": "/images/products/adama-polaris-acc.png"
     },
     {
       "id": "ins-17",
@@ -151,7 +151,7 @@
       "principioActivo": "FLUROCLORIDONA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-rainbow.svg"
+      "imagenUrl": "/images/products/adama-rainbow.png"
     },
     {
       "id": "ins-18",
@@ -160,7 +160,7 @@
       "principioActivo": "S-METOLACLORO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-saramax.svg"
+      "imagenUrl": "/images/products/adama-saramax.png"
     },
     {
       "id": "ins-19",
@@ -169,7 +169,7 @@
       "principioActivo": "PARAQUAT",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "DESECANTE",
-      "imagenUrl": "/images/products/adama-secafol.svg"
+      "imagenUrl": "/images/products/adama-secafol.png"
     },
     {
       "id": "ins-20",
@@ -178,7 +178,7 @@
       "principioActivo": "HERBICIDA PREEMERGENTE SELECTIVO",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CULTIVOS EXTENSIVOS",
-      "imagenUrl": "/images/products/adama-sullivan-50-sc.svg"
+      "imagenUrl": "/images/products/adama-sullivan-50-sc.png"
     },
     {
       "id": "ins-21",
@@ -187,7 +187,7 @@
       "principioActivo": "FLUMIOXAZIN + PYROXASULFONE",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-tailwind-max.svg"
+      "imagenUrl": "/images/products/adama-tailwind-max.png"
     },
     {
       "id": "ins-22",
@@ -196,7 +196,7 @@
       "principioActivo": "TERBUTILAZINA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-terbutrex.svg"
+      "imagenUrl": "/images/products/adama-terbutrex.png"
     },
     {
       "id": "ins-23",
@@ -205,7 +205,7 @@
       "principioActivo": "SAFLUFENACIL",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "BARBECHO, SOJA, MAÍZ, TRIGO",
-      "imagenUrl": "/images/products/adama-veltroma.svg"
+      "imagenUrl": "/images/products/adama-veltroma.png"
     },
     {
       "id": "ins-24",
@@ -214,7 +214,7 @@
       "principioActivo": "ACETOCLOR",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-acierto.svg"
+      "imagenUrl": "/images/products/adama-acierto.png"
     },
     {
       "id": "ins-25",
@@ -223,7 +223,7 @@
       "principioActivo": "S-METOLACLOR",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-metolagan.svg"
+      "imagenUrl": "/images/products/adama-metolagan.png"
     },
     {
       "id": "ins-26",
@@ -232,7 +232,7 @@
       "principioActivo": "PICLORAM",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "PASTURAS",
-      "imagenUrl": "/images/products/adama-paso-24-sc.svg"
+      "imagenUrl": "/images/products/adama-paso-24-sc.png"
     },
     {
       "id": "ins-27",
@@ -241,7 +241,7 @@
       "principioActivo": "TRIFLURALINA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-trifluralina-adama.svg"
+      "imagenUrl": "/images/products/adama-trifluralina-adama.png"
     },
     {
       "id": "ins-28",
@@ -250,7 +250,7 @@
       "principioActivo": "DIURON",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "ALGODÓN, FRUTALES",
-      "imagenUrl": "/images/products/adama-diuron-adama.svg"
+      "imagenUrl": "/images/products/adama-diuron-adama.png"
     },
     {
       "id": "ins-29",
@@ -259,7 +259,7 @@
       "principioActivo": "FLUROXIPIR",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CEREALES",
-      "imagenUrl": "/images/products/adama-fluroxipir-adama.svg"
+      "imagenUrl": "/images/products/adama-fluroxipir-adama.png"
     },
     {
       "id": "ins-30",
@@ -268,7 +268,7 @@
       "principioActivo": "FLUROCLORIDONA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "MAÍZ",
-      "imagenUrl": "/images/products/adama-flurocloridona-adama.svg"
+      "imagenUrl": "/images/products/adama-flurocloridona-adama.png"
     },
     {
       "id": "ins-31",
@@ -277,7 +277,7 @@
       "principioActivo": "AMETRINA",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "CAÑA DE AZÚCAR",
-      "imagenUrl": "/images/products/adama-ametrina-adama.svg"
+      "imagenUrl": "/images/products/adama-ametrina-adama.png"
     },
     {
       "id": "ins-32",
@@ -286,7 +286,7 @@
       "principioActivo": "CLETODIM",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-cletodim-adama.svg"
+      "imagenUrl": "/images/products/adama-cletodim-adama.png"
     },
     {
       "id": "ins-33",
@@ -295,7 +295,7 @@
       "principioActivo": "DIFLUFENICAN",
       "categoria": "HERBICIDA",
       "cultivosPrincipales": "TRIGO",
-      "imagenUrl": "/images/products/adama-diflufenican-50.svg"
+      "imagenUrl": "/images/products/adama-diflufenican-50.png"
     },
     {
       "id": "ins-34",
@@ -304,7 +304,7 @@
       "principioActivo": "ABAMECTINA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, FRUTALES, HORTALIZAS",
-      "imagenUrl": "/images/products/adama-acaristop.svg"
+      "imagenUrl": "/images/products/adama-acaristop.png"
     },
     {
       "id": "ins-35",
@@ -313,7 +313,7 @@
       "principioActivo": "MEZCLA TRIPLE (PIRETROIDE + NEONICOTINOIDE + REGULADOR)",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/adama-boomer.svg"
+      "imagenUrl": "/images/products/adama-boomer.png"
     },
     {
       "id": "ins-36",
@@ -322,7 +322,7 @@
       "principioActivo": "CARTAP",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "ARROZ, HORTALIZAS",
-      "imagenUrl": "/images/products/adama-cartado.svg"
+      "imagenUrl": "/images/products/adama-cartado.png"
     },
     {
       "id": "ins-37",
@@ -331,7 +331,7 @@
       "principioActivo": "MEZCLA MULTISITIO CON ACCIÓN OVICIDA Y LARVICIDA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/adama-cormoran.svg"
+      "imagenUrl": "/images/products/adama-cormoran.png"
     },
     {
       "id": "ins-38",
@@ -340,7 +340,7 @@
       "principioActivo": "NOVALURON + BENZOATO DE EMAMECTINA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/adama-eminent.svg"
+      "imagenUrl": "/images/products/adama-eminent.png"
     },
     {
       "id": "ins-39",
@@ -349,7 +349,7 @@
       "principioActivo": "IMIDACLOPRID + LAMBDA-CYHALOTHRIN",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-galil.svg"
+      "imagenUrl": "/images/products/adama-galil.png"
     },
     {
       "id": "ins-40",
@@ -358,7 +358,7 @@
       "principioActivo": "ALFA-CIPERMETRINA",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/adama-seizer.svg"
+      "imagenUrl": "/images/products/adama-seizer.png"
     },
     {
       "id": "ins-41",
@@ -367,7 +367,7 @@
       "principioActivo": "METIDATION 40%",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "FRUTALES",
-      "imagenUrl": "/images/products/adama-suprathion.svg"
+      "imagenUrl": "/images/products/adama-suprathion.png"
     },
     {
       "id": "ins-42",
@@ -376,7 +376,7 @@
       "principioActivo": "BISAMIDA + PIRETROIDE",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA, MAÍZ",
-      "imagenUrl": "/images/products/adama-zariva.svg"
+      "imagenUrl": "/images/products/adama-zariva.png"
     },
     {
       "id": "ins-43",
@@ -385,7 +385,7 @@
       "principioActivo": "DIAFENTHIURON",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "ALGODÓN, HORTALIZAS",
-      "imagenUrl": "/images/products/adama-polo.svg"
+      "imagenUrl": "/images/products/adama-polo.png"
     },
     {
       "id": "ins-44",
@@ -394,7 +394,7 @@
       "principioActivo": "INDOXACARB",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "SOJA",
-      "imagenUrl": "/images/products/adama-avatar.svg"
+      "imagenUrl": "/images/products/adama-avatar.png"
     },
     {
       "id": "ins-45",
@@ -403,7 +403,7 @@
       "principioActivo": "ACETAMIPRID",
       "categoria": "INSECTICIDA",
       "cultivosPrincipales": "HORTALIZAS, FRUTALES",
-      "imagenUrl": "/images/products/adama-count.svg"
+      "imagenUrl": "/images/products/adama-count.png"
     },
     {
       "id": "ins-46",
