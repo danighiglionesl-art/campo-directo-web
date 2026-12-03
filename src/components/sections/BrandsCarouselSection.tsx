@@ -13,13 +13,6 @@ export const BrandsCarouselSection: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6">
       <div className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-sm overflow-hidden">
-        {/* Título: Principales marcas con letra blanca y recuadro verde */}
-        <div className="text-center mb-4 sm:mb-5">
-          <span className="inline-flex items-center justify-center px-4 sm:px-6 py-1.5 sm:py-2 rounded-xl bg-campo-green text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-xs">
-            Principales marcas
-          </span>
-        </div>
-
         {/* Riel del Carrusel Infinito con Máscaras de Gradiente */}
         <div className="relative w-full overflow-hidden">
           {/* Degradado lateral izquierdo para entrada suave */}

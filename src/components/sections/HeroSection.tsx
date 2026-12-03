@@ -162,32 +162,6 @@ export const HeroSection: React.FC = () => {
             })}
           </div>
         </div>
-
-        {/* Botones de Acceso Rápido por Título de Banner */}
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
-          {BANNER_SLIDES.map((slide, index) => {
-            const isActive = index === currentSlide;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setCurrentSlide(index)}
-                className={`px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 border ${
-                  isActive
-                    ? "bg-campo-green text-white border-campo-green shadow-md scale-102"
-                    : "bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border-slate-200/90 shadow-xs"
-                }`}
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    isActive ? "bg-campo-yellow animate-pulse" : "bg-slate-300"
-                  }`}
-                />
-                <span>{slide.title}</span>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {/* Carrusel de Principales Marcas (Ancho del banner principal y desplazamiento indeterminado) */}
