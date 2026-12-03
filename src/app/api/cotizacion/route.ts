@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     const targetEst =
       client.establecimientoDestino ||
       primaryGps?.nombreLote ||
-      "ESTABLECIMIENTO PRINCIPAL";
+      "";
 
     // 1. Guardar en almacén local de respaldo
     const savedQuotation = addQuotationReceived({
@@ -174,24 +174,25 @@ export async function POST(request: Request) {
         passwordHash: client.password || undefined,
       });
 
-      const estPayload = primaryGps
-        ? [
-            {
-              id: `est-${Date.now()}`,
-              nombre: (primaryGps.nombreLote || targetEst).toUpperCase(),
-              provincia: (client.provincia || "CÓRDOBA").toUpperCase(),
-              localidad: (client.localidad || "").toUpperCase(),
-              hectareas: 300,
-              cultivoPrincipal: "Agrícola",
-              actividad: "Agrícola",
-              coordenadas: primaryGps.coordenadasGps || "",
-              linkMaps: primaryGps.linkMaps || "",
-              referenciaAcceso: primaryGps.referenciaAcceso || "",
-              tipoDescarga: primaryGps.tipoDescarga || "TRANQUERA DE CAMPO",
-              esPrincipal: primaryGps.esPrincipal ?? true,
-            },
-          ]
-        : [];
+      const estPayload =
+        primaryGps && (primaryGps.nombreLote || targetEst)
+          ? [
+              {
+                id: `est-${Date.now()}`,
+                nombre: (primaryGps.nombreLote || targetEst).toUpperCase(),
+                provincia: (client.provincia || "").toUpperCase(),
+                localidad: (client.localidad || "").toUpperCase(),
+                hectareas: 0,
+                cultivoPrincipal: "",
+                actividad: "Agrícola",
+                coordenadas: primaryGps.coordenadasGps || "",
+                linkMaps: primaryGps.linkMaps || "",
+                referenciaAcceso: primaryGps.referenciaAcceso || "",
+                tipoDescarga: primaryGps.tipoDescarga || "",
+                esPrincipal: primaryGps.esPrincipal ?? true,
+              },
+            ]
+          : [];
 
       try {
         await saveProductorToMiniSistema({
@@ -217,19 +218,19 @@ export async function POST(request: Request) {
       }
     }
 
-    if (primaryGps) {
+    if (primaryGps && primaryGps.nombreLote) {
       addEstablishment({
         clienteNombre: clientName,
         clienteCuit: clientCuit,
-        nombre: primaryGps.nombreLote || "LOTE PRINCIPAL",
-        provincia: client.provincia || "Córdoba",
+        nombre: primaryGps.nombreLote,
+        provincia: client.provincia || "",
         localidad: client.localidad || "",
-        hectareas: 300,
+        hectareas: 0,
         actividad: "Agrícola",
         referenciaAcceso: primaryGps.referenciaAcceso || "",
         coordenadasGps: primaryGps.coordenadasGps || "",
         linkMaps: primaryGps.linkMaps || "",
-        tipoDescarga: primaryGps.tipoDescarga || "TRANQUERA DE CAMPO",
+        tipoDescarga: primaryGps.tipoDescarga || "",
         esPrincipal: primaryGps.esPrincipal ?? true,
       });
     }

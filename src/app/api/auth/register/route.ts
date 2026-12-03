@@ -96,20 +96,24 @@ export async function POST(request: Request) {
     const cleanLocalidad = localidad?.trim().toUpperCase() || "CENTRO";
     const cleanWhatsapp = (whatsapp || telefono || "").trim();
     const cleanCampo = campoNombre?.trim().toUpperCase() || "";
+    const isRealCampo =
+      Boolean(cleanCampo) &&
+      cleanCampo !== "ESTABLECIMIENTO PRINCIPAL" &&
+      cleanCampo !== "TRANQUERA PRINCIPAL";
 
-    const establecimientos = cleanCampo
+    const establecimientos = isRealCampo
       ? [
           {
             id: `est-${Date.now()}`,
             nombre: cleanCampo,
             provincia: cleanProvincia,
             localidad: cleanLocalidad,
-            hectareas: 300,
-            cultivoPrincipal: "Agrícola",
+            hectareas: 0,
+            cultivoPrincipal: "",
             actividad: "Agrícola",
-            referenciaAcceso: "Tranquera de campo / Acceso principal",
+            referenciaAcceso: "",
             coordenadas: "",
-            tipoDescarga: "Tranquera de campo / Silobolsa",
+            tipoDescarga: "",
             esPrincipal: true,
           },
         ]
@@ -133,7 +137,7 @@ export async function POST(request: Request) {
       provincia: cleanProvincia,
       localidad: cleanLocalidad,
       codigoPostal: codigoPostal?.trim() || "",
-      direccion: cleanCampo || "TRANQUERA PRINCIPAL",
+      direccion: isRealCampo ? cleanCampo : "",
       actividadPrincipal:
         cleanCuit.startsWith("30") || cleanCuit.startsWith("33")
           ? "EMPRESA AGROPECUARIA"
@@ -188,12 +192,12 @@ export async function POST(request: Request) {
       provincia: persisted.provincia,
       localidad: persisted.localidad,
       codigoPostal: persisted.codigoPostal,
-      direccion: persisted.direccion || "TRANQUERA PRINCIPAL",
+      direccion: persisted.direccion || "",
       actividadPrincipal: persisted.actividadPrincipal || "PRODUCCIÓN AGROPECUARIA",
       estado: "ACTIVO",
     });
 
-    if (cleanCampo) {
+    if (isRealCampo) {
       addEstablishment({
         clienteId: persisted.id,
         clienteNombre: persisted.razonSocial,
@@ -201,11 +205,11 @@ export async function POST(request: Request) {
         nombre: cleanCampo,
         provincia: cleanProvincia,
         localidad: cleanLocalidad,
-        hectareas: 300,
+        hectareas: 0,
         actividad: "Agrícola",
-        referenciaAcceso: "Tranquera de campo / Acceso principal",
+        referenciaAcceso: "",
         coordenadasGps: "",
-        tipoDescarga: "Tranquera de campo / Silobolsa",
+        tipoDescarga: "",
         esPrincipal: true,
       });
     }

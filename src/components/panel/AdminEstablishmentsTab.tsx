@@ -80,7 +80,7 @@ export const AdminEstablishmentsTab: React.FC = () => {
       nombre: "",
       provincia: "Córdoba",
       localidad: "",
-      hectareas: 300,
+      hectareas: 0,
       actividad: "Agrícola",
       referenciaAcceso: "",
       coordenadasGps: "",
