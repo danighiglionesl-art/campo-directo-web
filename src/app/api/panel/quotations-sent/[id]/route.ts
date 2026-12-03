@@ -3,6 +3,12 @@ import {
   updateQuotationSent,
   deleteQuotationSent,
 } from "@/utils/serverDataStore";
+import {
+  deleteCotizacionInMiniSistema,
+  updateCotizacionStatusInMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: Request,
@@ -11,16 +17,23 @@ export async function PATCH(
   try {
     const { id } = params;
     const body = await request.json();
-    const updated = updateQuotationSent(id, body);
+    const msEstado =
+      body.estado === "ACEPTADA"
+        ? "APROBADA"
+        : body.estado === "RECHAZADA" || body.estado === "VENCIDA"
+          ? "RECHAZADA"
+          : "EN_COTIZACION";
+    const ok = await updateCotizacionStatusInMiniSistema(id, msEstado);
+    updateQuotationSent(id, body);
 
-    if (!updated) {
+    if (!ok) {
       return NextResponse.json(
         { error: "Propuesta no encontrada." },
         { status: 404 }
       );
     }
 
-    return NextResponse.json({ success: true, data: updated });
+    return NextResponse.json({ success: true, data: { id, ...body } });
   } catch (error: any) {
     console.error("[api/panel/quotations-sent/[id] PATCH] Error:", error);
     return NextResponse.json(
@@ -36,7 +49,8 @@ export async function DELETE(
 ) {
   try {
     const { id } = params;
-    const deleted = deleteQuotationSent(id);
+    const deleted = await deleteCotizacionInMiniSistema(id);
+    deleteQuotationSent(id);
 
     if (!deleted) {
       return NextResponse.json(

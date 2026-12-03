@@ -3,6 +3,12 @@ import {
   updateEstablishment,
   deleteEstablishment,
 } from "@/utils/serverDataStore";
+import {
+  updateEstablishmentInMiniSistema,
+  deleteEstablishmentInMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function PATCH(
   request: Request,
@@ -11,7 +17,8 @@ export async function PATCH(
   try {
     const { id } = params;
     const body = await request.json();
-    const updated = updateEstablishment(id, body);
+    const updated = await updateEstablishmentInMiniSistema(id, body);
+    updateEstablishment(id, body);
 
     if (!updated) {
       return NextResponse.json(
@@ -36,7 +43,8 @@ export async function DELETE(
 ) {
   try {
     const { id } = params;
-    const deleted = deleteEstablishment(id);
+    const deleted = await deleteEstablishmentInMiniSistema(id);
+    deleteEstablishment(id);
 
     if (!deleted) {
       return NextResponse.json(

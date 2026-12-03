@@ -3,11 +3,21 @@ import {
   getPaymentMethods,
   updatePaymentMethod,
 } from "@/utils/serverDataStore";
+import {
+  fetchPaymentMethodsFromMiniSistema,
+  savePaymentMethodToMiniSistema,
+} from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const list = getPaymentMethods();
-    return NextResponse.json({ success: true, data: list });
+    const remote = await fetchPaymentMethodsFromMiniSistema();
+    const list = remote.length > 0 ? remote : getPaymentMethods();
+    return NextResponse.json(
+      { success: true, data: list },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error: any) {
     console.error("[api/panel/payment-methods GET] Error:", error);
     return NextResponse.json(
@@ -21,7 +31,8 @@ export async function PATCH(request: Request) {
   try {
     const body = await request.json();
     const { id, ...data } = body;
-    const updated = updatePaymentMethod(id, data);
+    const updated = await savePaymentMethodToMiniSistema(id, data);
+    updatePaymentMethod(id, data);
 
     if (!updated) {
       return NextResponse.json(

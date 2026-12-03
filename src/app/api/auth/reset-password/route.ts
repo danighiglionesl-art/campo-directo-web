@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { verifyAndResetPassword } from "@/utils/serverAuthStore";
+import { verifyAndResetPassword, findUserByIdentifier } from "@/utils/serverAuthStore";
+import { findProductorInMiniSistema, saveProductorToMiniSistema } from "@/lib/minisistemaSync";
+
+export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   try {
@@ -38,6 +41,20 @@ export async function POST(request: Request) {
         { success: false, error: result.error || "No se pudo actualizar la contraseña." },
         { status: 400 }
       );
+    }
+
+    // Persistir la nueva contraseña en MiniSistema Supabase
+    const remoteUser = await findProductorInMiniSistema(identifier.trim());
+    const localUser = findUserByIdentifier(identifier);
+    const targetId = remoteUser?.id || localUser?.id;
+    if (targetId) {
+      await saveProductorToMiniSistema({
+        id: targetId,
+        cuit: remoteUser?.cuit || localUser?.cuit || "",
+        email: remoteUser?.email || localUser?.email || "",
+        razonSocial: remoteUser?.razonSocial || localUser?.razonSocial || "",
+        passwordHash: newPassword,
+      });
     }
 
     return NextResponse.json({

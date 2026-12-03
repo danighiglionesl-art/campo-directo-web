@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { findUserByCuitOrEmail } from "@/utils/serverAuthStore";
+import { findProductorInMiniSistema } from "@/lib/minisistemaSync";
 import { renderRecoverUsernameEmail } from "@/utils/emailTemplates";
 import { sendEmail } from "@/utils/emailService";
+
+export const dynamic = "force-dynamic";
 
 function maskEmail(email: string): string {
   const parts = email.split("@");
@@ -26,7 +29,16 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = findUserByCuitOrEmail(cuitOrEmail);
+    const remoteUser = await findProductorInMiniSistema(cuitOrEmail.trim());
+    const localUser = !remoteUser ? findUserByCuitOrEmail(cuitOrEmail) : null;
+    const user = remoteUser
+      ? {
+          usuario: remoteUser.usuario || remoteUser.email,
+          cuit: remoteUser.cuit,
+          razonSocial: remoteUser.razonSocial,
+          email: remoteUser.email,
+        }
+      : localUser;
 
     if (!user) {
       return NextResponse.json(

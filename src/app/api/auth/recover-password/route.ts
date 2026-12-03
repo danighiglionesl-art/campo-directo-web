@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server";
-import { findUserByIdentifier, createPasswordResetOtp } from "@/utils/serverAuthStore";
+import {
+  findUserByIdentifier,
+  createPasswordResetOtp,
+  upsertUser,
+} from "@/utils/serverAuthStore";
+import { findProductorInMiniSistema } from "@/lib/minisistemaSync";
 import { renderRecoverPasswordOtpEmail } from "@/utils/emailTemplates";
 import { sendEmail } from "@/utils/emailService";
+
+export const dynamic = "force-dynamic";
 
 function maskEmail(email: string): string {
   const parts = email.split("@");
@@ -26,7 +33,20 @@ export async function POST(request: Request) {
       );
     }
 
-    const user = findUserByIdentifier(identifier);
+    const remoteUser = await findProductorInMiniSistema(identifier.trim());
+    const user = remoteUser
+      ? upsertUser({
+          id: remoteUser.id,
+          usuario: remoteUser.usuario || remoteUser.email,
+          razonSocial: remoteUser.razonSocial,
+          apellidos: remoteUser.apellidos,
+          nombres: remoteUser.nombres,
+          cuit: remoteUser.cuit,
+          email: remoteUser.email,
+          authProvider: remoteUser.authProvider || "local",
+          passwordHash: remoteUser.passwordHash,
+        })
+      : findUserByIdentifier(identifier);
 
     if (!user) {
       return NextResponse.json(

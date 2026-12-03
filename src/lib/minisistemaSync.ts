@@ -1,7 +1,9 @@
 import {
   AdminClient,
   AdminEstablishment,
+  AdminPaymentMethod,
   AdminQuotationReceived,
+  AdminQuotationSent,
   FactoryAccount,
   FactoryProduct,
 } from "@/types/admin";
@@ -676,4 +678,176 @@ export async function deleteFactoryInMiniSistema(id: string): Promise<boolean> {
     body: { action: "delete_empresa", id },
   });
   return Boolean(json?.success);
+}
+
+/* ============================================================================
+   5. ESTABLECIMIENTOS (EDICIÓN Y ELIMINACIÓN PERSISTENTE EN PRODUCTORES)
+   ============================================================================ */
+export async function updateEstablishmentInMiniSistema(
+  estId: string,
+  updates: Partial<AdminEstablishment>
+): Promise<AdminEstablishment | null> {
+  const productores = await fetchProductoresFromMiniSistema();
+  const owner = productores.find((p) =>
+    (p.establecimientos || []).some((e) => e.id === estId)
+  );
+  if (!owner) return null;
+
+  const updatedEsts = (owner.establecimientos || []).map((e) => {
+    if (e.id !== estId) return e;
+    return {
+      ...e,
+      nombre: updates.nombre !== undefined ? updates.nombre : e.nombre,
+      provincia: updates.provincia !== undefined ? updates.provincia : e.provincia,
+      localidad: updates.localidad !== undefined ? updates.localidad : e.localidad,
+      hectareas: updates.hectareas !== undefined ? Number(updates.hectareas) || 0 : e.hectareas,
+      actividad: updates.actividad !== undefined ? updates.actividad : e.actividad,
+      cultivoPrincipal: updates.actividad !== undefined ? updates.actividad : e.cultivoPrincipal,
+      referenciaAcceso:
+        updates.referenciaAcceso !== undefined ? updates.referenciaAcceso : e.referenciaAcceso,
+      coordenadas:
+        updates.coordenadasGps !== undefined ? updates.coordenadasGps : e.coordenadas,
+      linkMaps: updates.linkMaps !== undefined ? updates.linkMaps : e.linkMaps,
+      tipoDescarga: updates.tipoDescarga !== undefined ? updates.tipoDescarga : e.tipoDescarga,
+      esPrincipal: updates.esPrincipal !== undefined ? updates.esPrincipal : e.esPrincipal,
+    };
+  });
+
+  const saved = await saveProductorToMiniSistema(
+    { id: owner.id, cuit: owner.cuit, email: owner.email, razonSocial: owner.razonSocial, establecimientos: updatedEsts },
+    { replaceEstablecimientos: true }
+  );
+  if (!saved) return null;
+  const all = extractAdminEstablishmentsFromProductores([saved]);
+  return all.find((x) => x.id === estId) || null;
+}
+
+export async function deleteEstablishmentInMiniSistema(estId: string): Promise<boolean> {
+  const productores = await fetchProductoresFromMiniSistema();
+  const owner = productores.find((p) =>
+    (p.establecimientos || []).some((e) => e.id === estId)
+  );
+  if (!owner) return false;
+
+  const filtered = (owner.establecimientos || []).filter((e) => e.id !== estId);
+  const saved = await saveProductorToMiniSistema(
+    { id: owner.id, cuit: owner.cuit, email: owner.email, razonSocial: owner.razonSocial, establecimientos: filtered },
+    { replaceEstablecimientos: true }
+  );
+  return Boolean(saved);
+}
+
+/* ============================================================================
+   6. MEDIOS / CONDICIONES DE PAGO Y COTIZACIONES ENVIADAS
+   ============================================================================ */
+export interface MiniSistemaCondicionPago {
+  id: string;
+  tipo: "CANJE_CEREAL" | "PLAZO_DIAS" | "TARJETA_AGRO" | "TRANSFERENCIA" | "ECHEQ";
+  titulo: string;
+  descripcion: string;
+  recargoDescPct: number;
+  activo: boolean;
+}
+
+function mapMsPagoTipoToCategoria(tipo: string): AdminPaymentMethod["categoria"] {
+  const t = String(tipo || "").toUpperCase();
+  if (t === "CANJE_CEREAL") return "GRANOS";
+  if (t === "ECHEQ") return "CHEQUES";
+  if (t === "TARJETA_AGRO") return "TARJETA";
+  if (t === "TRANSFERENCIA" || t === "PLAZO_DIAS") return "BANCARIO";
+  return "OTRO";
+}
+
+function mapCategoriaToMsPagoTipo(cat?: string): MiniSistemaCondicionPago["tipo"] {
+  const c = String(cat || "").toUpperCase();
+  if (c === "GRANOS") return "CANJE_CEREAL";
+  if (c === "CHEQUES") return "ECHEQ";
+  if (c === "TARJETA") return "TARJETA_AGRO";
+  if (c === "BANCARIO") return "TRANSFERENCIA";
+  return "PLAZO_DIAS";
+}
+
+export async function fetchPaymentMethodsFromMiniSistema(): Promise<AdminPaymentMethod[]> {
+  const json = await msFetchJson<any>(`/api/campo-directo?_t=${Date.now()}`);
+  const list: MiniSistemaCondicionPago[] = Array.isArray(json?.data?.condicionesPago)
+    ? json.data.condicionesPago
+    : [];
+  return list.map((p, idx) => ({
+    id: p.id,
+    codigo: p.tipo,
+    nombre: p.titulo,
+    categoria: mapMsPagoTipoToCategoria(p.tipo),
+    descripcion: p.descripcion || "",
+    requisitos: "Sujeto a calificación comercial",
+    tasaOInteres:
+      p.recargoDescPct > 0
+        ? `+${p.recargoDescPct}%`
+        : p.recargoDescPct < 0
+          ? `${p.recargoDescPct}%`
+          : "0%",
+    plazoDias: p.tipo === "TRANSFERENCIA" ? "Contado" : "A convenir",
+    activo: p.activo !== false,
+    orden: idx + 1,
+  }));
+}
+
+export async function savePaymentMethodToMiniSistema(
+  id: string,
+  updates: Partial<AdminPaymentMethod>
+): Promise<AdminPaymentMethod | null> {
+  const current = await fetchPaymentMethodsFromMiniSistema();
+  const target = current.find((m) => m.id === id);
+  if (!target) return null;
+
+  const merged = { ...target, ...updates };
+  const parsedPct = parseFloat(String(merged.tasaOInteres || "0").replace(/[^0-9.-]/g, ""));
+  const condicion: MiniSistemaCondicionPago = {
+    id: merged.id,
+    tipo: (merged.codigo as MiniSistemaCondicionPago["tipo"]) || mapCategoriaToMsPagoTipo(merged.categoria),
+    titulo: merged.nombre,
+    descripcion: merged.descripcion,
+    recargoDescPct: Number.isFinite(parsedPct) ? parsedPct : 0,
+    activo: merged.activo,
+  };
+
+  const json = await msFetchJson<any>(`/api/campo-directo`, {
+    method: "POST",
+    body: { action: "save_condicion_pago", condicion },
+  });
+  if (!json?.success) return null;
+  return merged;
+}
+
+export function mapMiniSistemaCotizacionToSent(c: MiniSistemaCotizacion): AdminQuotationSent {
+  const s = String(c.estado || "").toUpperCase();
+  const estado: AdminQuotationSent["estado"] =
+    s === "APROBADA" || s === "FACTURADA"
+      ? "ACEPTADA"
+      : s === "RECHAZADA"
+        ? "RECHAZADA"
+        : "VIGENTE";
+
+  return {
+    id: c.id,
+    numero: c.numero,
+    fechaEmision: c.fecha,
+    fechaVencimiento: c.fecha,
+    clienteId: c.cuit || c.id,
+    clienteNombre: c.razonSocial || c.productorNombre || "Productor",
+    clienteCuit: c.cuit || "",
+    clienteEmail: c.productorEmail || "",
+    asunto: c.establecimientoNombre || `Propuesta Comercial ${c.numero}`,
+    estado,
+    totalUsd: Number(c.totalUsd) || 0,
+    condicionPago: c.formaPago || "A convenir",
+    plazoEntrega: c.plazoDias ? `${c.plazoDias} días` : "Inmediata",
+    items: (c.items || []).map((it, idx) => ({
+      id: it.productoId || `pitem-${idx}`,
+      descripcion: it.nombre,
+      cantidad: `${it.cantidad} ${it.unidad || "un"}`.trim(),
+      precioUnitarioUsd: Number(it.precioUnitarioUsd) || 0,
+      subtotalUsd: Number(it.subtotalUsd) || 0,
+    })),
+    observaciones: c.observaciones || "",
+  };
 }
