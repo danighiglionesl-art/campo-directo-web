@@ -71,6 +71,7 @@ export interface MiniSistemaProductor {
   validadoAfip: boolean;
   estado?: "ACTIVO" | "INACTIVO";
   observaciones?: string;
+  avatarUrl?: string;
   establecimientos: MiniSistemaEstablecimiento[];
   createdAt?: string;
   updatedAt?: string;

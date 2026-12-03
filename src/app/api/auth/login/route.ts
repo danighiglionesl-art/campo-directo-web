@@ -51,6 +51,7 @@ export async function POST(request: Request) {
           horariosPreferidos: remote.horariosPreferidos || [],
           observaciones: remote.observaciones || "",
           authProvider: "google",
+          avatarUrl: remote.avatarUrl || "",
           establecimientos: remote.establecimientos || [],
         },
       });
@@ -125,6 +126,7 @@ export async function POST(request: Request) {
           horariosPreferidos: remoteUser.horariosPreferidos || [],
           observaciones: remoteUser.observaciones || "",
           authProvider: remoteUser.authProvider || "local",
+          avatarUrl: remoteUser.avatarUrl || "",
           establecimientos: remoteUser.establecimientos || [],
         },
       });

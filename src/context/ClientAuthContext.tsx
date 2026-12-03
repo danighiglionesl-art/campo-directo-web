@@ -237,6 +237,7 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         horariosPreferidos: Array.isArray(data.user.horariosPreferidos) ? data.user.horariosPreferidos : [],
         observaciones: data.user.observaciones || "",
         authProvider: data.user.authProvider || "local",
+        avatarUrl: data.user.avatarUrl || "",
       };
 
       setUser(profileToUse);
@@ -298,6 +299,7 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       horariosPreferidos: profileData.horariosPreferidos || [],
       observaciones: profileData.observaciones || "",
       authProvider: profileData.authProvider || "local",
+      avatarUrl: profileData.avatarUrl || "",
       ...profileData,
     };
     setUser(newProfile);
@@ -338,6 +340,7 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       ""
     ).toUpperCase();
     const razonSocial = (googleUser.name || `${apellidos} ${nombres}`).trim().toUpperCase();
+    const googleAvatar = (googleUser.picture || "").trim();
 
     let baseProfile: ClientProfile = {
       id: `cli-${Date.now()}`,
@@ -360,6 +363,7 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       horariosPreferidos: [],
       observaciones: "",
       authProvider: "google",
+      avatarUrl: googleAvatar,
     };
 
     if (typeof window !== "undefined") {
@@ -380,6 +384,7 @@ export const ClientAuthProvider: React.FC<{ children: React.ReactNode }> = ({ ch
               nombres: nombres || parsed.nombres,
               apellidos: apellidos || parsed.apellidos,
               authProvider: "google",
+              avatarUrl: googleAvatar || parsed.avatarUrl || "",
             };
           }
         }

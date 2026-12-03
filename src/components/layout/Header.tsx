@@ -10,7 +10,12 @@ import { useClientAuth } from "@/context/ClientAuthContext";
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const { user, isAuthenticated, openPortal } = useClientAuth();
+
+  useEffect(() => {
+    setAvatarError(false);
+  }, [user?.avatarUrl]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,8 +81,20 @@ export const Header: React.FC = () => {
             >
               {isAuthenticated ? (
                 <>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                  <User className="w-4 h-4 text-campo-green shrink-0" />
+                  {user?.avatarUrl && !avatarError ? (
+                    <img
+                      src={user.avatarUrl}
+                      alt={user.razonSocial || "Perfil"}
+                      referrerPolicy="no-referrer"
+                      onError={() => setAvatarError(true)}
+                      className="w-5 h-5 rounded-full object-cover border border-emerald-400 shrink-0"
+                    />
+                  ) : (
+                    <>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                      <User className="w-4 h-4 text-campo-green shrink-0" />
+                    </>
+                  )}
                   <span className="max-w-[130px] truncate">{user?.razonSocial || "Mi Cuenta"}</span>
                 </>
               ) : (
@@ -159,7 +176,17 @@ export const Header: React.FC = () => {
                     : "bg-white text-slate-700 hover:bg-slate-50 border-slate-300"
                 }`}
               >
-                <User className="w-4 h-4 text-campo-green" />
+                {isAuthenticated && user?.avatarUrl && !avatarError ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.razonSocial || "Perfil"}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarError(true)}
+                    className="w-5 h-5 rounded-full object-cover border border-emerald-400 shrink-0"
+                  />
+                ) : (
+                  <User className="w-4 h-4 text-campo-green" />
+                )}
                 <span>
                   {isAuthenticated
                     ? `Mi Cuenta (${user?.razonSocial || "Cliente"})`

@@ -50,6 +50,7 @@ export async function POST(request: Request) {
       direccion: body.direccion || "",
       actividadPrincipal: body.actividadPrincipal || "PRODUCCIÓN AGROPECUARIA",
       observaciones: body.notasInternas || body.observaciones || "",
+      avatarUrl: body.avatarUrl || "",
       validadoAfip: String(body.cuit || "").replace(/\D/g, "").length === 11,
       estado: body.estado === "INACTIVO" ? "INACTIVO" : "ACTIVO",
       establecimientos: Array.isArray(body.establecimientos) ? body.establecimientos : [],

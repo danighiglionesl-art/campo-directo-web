@@ -19,6 +19,7 @@ export interface ClientProfile {
   horariosPreferidos?: string[];
   observaciones?: string;
   authProvider?: "google" | "local";
+  avatarUrl?: string;
 }
 
 export interface Establishment {

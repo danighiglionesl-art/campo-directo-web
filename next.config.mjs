@@ -27,6 +27,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "campodirecto.ar",
       },
+      {
+        protocol: "https",
+        hostname: "**.googleusercontent.com",
+      },
     ],
   },
 };

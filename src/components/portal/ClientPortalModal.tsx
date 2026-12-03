@@ -76,6 +76,9 @@ const ClientPortalModalContent: React.FC = () => {
   // Control de pantalla "Registro de Cliente" (aparece recién tras haber ingresado con credenciales o Google)
   const [isClientRegistrationStep, setIsClientRegistrationStep] = useState(false);
   const [isGoogleUser, setIsGoogleUser] = useState(false);
+  const [googleAvatarUrl, setGoogleAvatarUrl] = useState("");
+  const [avatarImgError, setAvatarImgError] = useState(false);
+  const [saveToast, setSaveToast] = useState("");
   const [pendingPassword, setPendingPassword] = useState("");
 
   // Estados locales de Login
@@ -174,6 +177,7 @@ const ClientPortalModalContent: React.FC = () => {
   useEffect(() => {
     if (user) {
       setProfileForm(user);
+      setAvatarImgError(false);
     }
   }, [user]);
 
@@ -200,8 +204,16 @@ const ClientPortalModalContent: React.FC = () => {
     }
   }, [isPortalOpen, isAuthenticated]);
 
-  // Si no está abierto, no renderizar nada
-  if (!isPortalOpen) return null;
+  // Si no está abierto, mostrar únicamente el aviso de guardado si corresponde
+  if (!isPortalOpen) {
+    if (!saveToast) return null;
+    return (
+      <div className="fixed bottom-5 right-5 z-[60] bg-slate-900 text-white border border-campo-green/70 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <CheckCircle2 className="w-4 h-4 text-campo-green shrink-0" />
+        <span>{saveToast}</span>
+      </div>
+    );
+  }
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -237,6 +249,9 @@ const ClientPortalModalContent: React.FC = () => {
       setLoginError("");
       setRegError("");
       const googleUser = await triggerGoogleAuth();
+      const googlePic = (googleUser.picture || "").trim();
+      setGoogleAvatarUrl(googlePic);
+      setAvatarImgError(false);
       const loginRes = loginWithGoogle(googleUser);
 
       // Consultar si el usuario Google ya está registrado en la base central de MiniSistema
@@ -252,12 +267,18 @@ const ClientPortalModalContent: React.FC = () => {
         });
         const lookupJson = await lookupRes.json().catch(() => null);
         if (lookupRes.ok && lookupJson?.found && lookupJson?.user) {
+          const resolvedAvatar = googlePic || lookupJson.user.avatarUrl || existingUser.avatarUrl || "";
           existingUser = {
             ...existingUser,
             ...lookupJson.user,
             authProvider: "google" as const,
+            avatarUrl: resolvedAvatar,
           };
           registerClient(existingUser);
+          // Persistir la foto de Google en MiniSistema si aún no estaba guardada o cambió
+          if (googlePic && googlePic !== lookupJson.user.avatarUrl) {
+            updateProfile({ avatarUrl: googlePic });
+          }
         }
       } catch (lookupErr) {
         console.warn("Google lookup in MiniSistema:", lookupErr);
@@ -527,6 +548,7 @@ const ClientPortalModalContent: React.FC = () => {
           usuario: cleanUser,
           password: isGoogleUser ? "GOOGLE_SSO_AUTH" : formReg.password,
           authProvider: isGoogleUser ? "google" : "local",
+          avatarUrl: googleAvatarUrl || user?.avatarUrl || "",
           horariosPreferidos: formReg.horariosPreferidos,
           observaciones: formReg.observaciones.trim().toUpperCase(),
         }),
@@ -560,6 +582,7 @@ const ClientPortalModalContent: React.FC = () => {
         horariosPreferidos: formReg.horariosPreferidos,
         observaciones: formReg.observaciones.trim().toUpperCase(),
         authProvider: isGoogleUser ? ("google" as const) : ("local" as const),
+        avatarUrl: data.user?.avatarUrl || googleAvatarUrl || user?.avatarUrl || "",
       };
 
       registerClient(updatedProfile);
@@ -593,8 +616,10 @@ const ClientPortalModalContent: React.FC = () => {
   const handleProfileSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     updateProfile(profileForm);
-    setProfileSuccessMsg("¡Datos actualizados con éxito!");
-    setTimeout(() => setProfileSuccessMsg(""), 4000);
+    setProfileSuccessMsg("");
+    setSaveToast("¡Datos guardados con éxito!");
+    closePortal();
+    setTimeout(() => setSaveToast(""), 3200);
   };
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
@@ -1496,10 +1521,20 @@ const ClientPortalModalContent: React.FC = () => {
             {/* Header del Portal Pinned */}
             <div className="shrink-0 bg-slate-900 text-white p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-campo-green/20 border border-campo-green/40 flex items-center justify-center text-campo-green font-black text-sm shrink-0">
-                  {user?.nombres?.charAt(0) || "C"}
-                  {user?.apellidos?.charAt(0) || "D"}
-                </div>
+                {user?.avatarUrl && !avatarImgError ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.razonSocial || "Perfil"}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarImgError(true)}
+                    className="w-10 h-10 rounded-full object-cover border-2 border-campo-green/70 shrink-0 bg-slate-800"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-campo-green/20 border border-campo-green/40 flex items-center justify-center text-campo-green font-black text-sm shrink-0">
+                    {user?.nombres?.charAt(0) || "C"}
+                    {user?.apellidos?.charAt(0) || "D"}
+                  </div>
+                )}
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h2 className="text-base sm:text-lg font-bold text-white leading-tight">

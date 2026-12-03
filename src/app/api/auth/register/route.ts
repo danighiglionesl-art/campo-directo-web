@@ -27,6 +27,7 @@ export async function POST(request: Request) {
       horariosPreferidos,
       observaciones,
       condicionIva,
+      avatarUrl,
     } = body as {
       cuit?: string;
       razonSocial?: string;
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
       horariosPreferidos?: string[];
       observaciones?: string;
       condicionIva?: string;
+      avatarUrl?: string;
     };
 
     const cleanCuit = String(cuit || "").replace(/\D/g, "");
@@ -138,6 +140,7 @@ export async function POST(request: Request) {
           : "PRODUCCIÓN AGROPECUARIA",
       horariosPreferidos: horariosPreferidos || [],
       observaciones: observaciones?.trim() || "",
+      avatarUrl: avatarUrl?.trim() || "",
       validadoAfip: cleanCuit.length === 11,
       estado: "ACTIVO",
       establecimientos,
@@ -227,6 +230,7 @@ export async function POST(request: Request) {
         codigoPostal: persisted.codigoPostal || "",
         horariosPreferidos: persisted.horariosPreferidos || [],
         observaciones: persisted.observaciones || "",
+        avatarUrl: persisted.avatarUrl || avatarUrl?.trim() || "",
         establecimientos: persisted.establecimientos || [],
       },
       message: "Cuenta creada y sincronizada exitosamente en Campo Directo.",
