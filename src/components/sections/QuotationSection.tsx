@@ -1287,7 +1287,7 @@ export const QuotationSection: React.FC = () => {
   return (
     <section
       id="tu-cotizacion"
-      className="py-16 sm:py-24 bg-slate-50 relative border-b border-slate-200/80 overflow-hidden"
+      className="py-10 sm:py-14 bg-slate-50 relative border-b border-slate-200/80 overflow-hidden"
     >
       {/* Marca de agua de sembrado que termina en la nada sin cortes */}
       <div className="absolute bottom-0 left-0 right-0 h-72 sm:h-96 pointer-events-none overflow-hidden z-0 select-none">
@@ -1311,7 +1311,7 @@ export const QuotationSection: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Encabezado Institucional Oficial */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-12 sm:mb-16 pb-8 border-b border-slate-200/80">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-5 sm:mb-6 pb-4 border-b border-slate-200/80">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-campo-green-100 text-campo-green-800 text-xs font-bold uppercase tracking-wider mb-3 shadow-2xs">
               <Calculator className="w-4 h-4 text-campo-green" />
@@ -1321,13 +1321,13 @@ export const QuotationSection: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
               Tu <span className="text-campo-green">Cotización</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            <p className="mt-2.5 text-base sm:text-lg text-slate-600 leading-relaxed">
               Seleccioná los insumos, semillas o posiciones de granos que necesitás cotizar, agregalos a tu lista en tiempo real y gestioná tu solicitud comercial directamente con nuestro equipo.
             </p>
           </div>
 
           {/* Lado Derecho: Logo Campo Directo + Eslogan Unificado en Verde sin punto */}
-          <div className="flex items-center gap-5 sm:gap-7 shrink-0 self-start lg:self-center py-2">
+          <div className="flex items-center gap-5 sm:gap-7 shrink-0 self-start lg:self-center">
             <div className="relative flex items-center justify-center">
               <Logo
                 className="h-20 sm:h-24 lg:h-28 w-auto filter drop-shadow-md hover:scale-105 transition-transform"
@@ -1345,7 +1345,7 @@ export const QuotationSection: React.FC = () => {
         </div>
 
         {/* RECTÁNGULO 1: ¿QUÉ QUERÉS HACER? + ¿QUÉ ESTÁS NECESITANDO? (FULL WIDTH) */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-card border border-slate-200/80 mb-8 w-full uppercase">
+        <div className="bg-white rounded-2xl p-5 sm:p-6 shadow-card border border-slate-200/80 mb-6 w-full uppercase">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Paso 1: ¿Qué querés hacer? */}
             <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-200/80 pb-6 lg:pb-0 lg:pr-8 flex flex-col justify-start">
