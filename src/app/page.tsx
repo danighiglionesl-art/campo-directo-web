@@ -1,5 +1,6 @@
 import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { CommercialBannerSection } from "@/components/sections/CommercialBannerSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { WhatWeDoSection } from "@/components/sections/WhatWeDoSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
@@ -16,19 +17,22 @@ export default function Home() {
       {/* 2. TU COTIZACIÓN / MARKETPLACE DIRECTO */}
       <QuotationSection />
 
-      {/* 3. QUIÉNES SOMOS */}
+      {/* 3. BARRA DE CONVERSIÓN COMERCIAL Y CONFIANZA */}
+      <CommercialBannerSection />
+
+      {/* 4. QUIÉNES SOMOS */}
       <AboutSection />
 
-      {/* 4. QUÉ HACEMOS */}
+      {/* 5. QUÉ HACEMOS */}
       <WhatWeDoSection />
 
-      {/* 5. POR QUÉ CAMPO DIRECTO */}
+      {/* 6. POR QUÉ CAMPO DIRECTO */}
       <WhyUsSection />
 
-      {/* 6. COBERTURA GEOGRÁFICA */}
+      {/* 7. COBERTURA GEOGRÁFICA */}
       <CoverageSection />
 
-      {/* 7. CONTACTO & REDES */}
+      {/* 8. CONTACTO & REDES */}
       <ContactSection />
     </div>
   );
